@@ -1,211 +1,1949 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="author" content="Royee Chu" />
-<title>Royee Chu</title>
-<meta name="description" content="Royee Chu 的個人網站：經歷、筆記和想法。" />
-<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
-<link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-<style>
-  :root { --bg:#f4f2f0; --side:#eeece8; --card:#ffffff; --soft:#f9f8f6; --chip:#e9e6e1; --ink:#0d0d0d; --muted:#7b7772; --line:#e3e0db; --sans:'Manrope','Noto Sans TC','PingFang TC',sans-serif; --side-w:240px; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { background:var(--bg); color:var(--ink); font-family:var(--sans); font-weight:500; font-size:14px; -webkit-font-smoothing:antialiased; }
-  a { color:inherit; text-decoration:none; }
-  button, input, select { font:inherit; color:inherit; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royee Chu — 供應鏈、F1，和路上學到的事</title>
+  <meta name="description" content="Royee Chu 的個人網站：以事情與主題整理的經歷、做過的網站、筆記與想法。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f2f0;
+      --side: #eeece8;
+      --card: #ffffff;
+      --card-hover: #faf9f7;
+      --chip: #e9e6e1;
+      --chip-hover: #dfdbd4;
+      --ink: #0d0d0d;
+      --ink-2: #3a3733;
+      --muted: #7b7772;
+      --line: rgba(13, 13, 13, 0.08);
+      --line-strong: rgba(13, 13, 13, 0.16);
+      --accent: #0d0d0d;
+      --accent-ink: #ffffff;
+      --f1: #c8322b;
+      --note-cream: #fbf5e6;
+      --note-sage: #edf2ec;
+      --note-clay: #f6ede8;
+      --shadow: 0 2px 10px rgba(13, 13, 13, 0.04);
+      --shadow-lg: 0 18px 48px rgba(13, 13, 13, 0.12);
+      --radius: 18px;
+      --side-w: 252px;
+    }
 
-  /* 側邊欄 */
-  aside { position:fixed; inset:0 auto 0 0; width:var(--side-w); background:var(--side); padding:18px 14px; display:flex; flex-direction:column; gap:22px; overflow-y:auto; }
-  .me { display:flex; align-items:center; gap:10px; padding:0 4px; }
-  .me img { width:38px; height:38px; border-radius:9px; object-fit:cover; object-position:50% 18%; }
-  .me b { display:block; font-size:14.5px; font-weight:600; letter-spacing:-.02em; }
-  .me span { font-size:12px; color:var(--muted); }
-  .nav a { display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:9px; font-size:13.5px; color:#3a3835; }
-  .nav a:hover { background:rgba(255,255,255,.55); }
-  .nav a.on { background:var(--card); color:var(--ink); }
-  .nav svg { width:17px; height:17px; flex:none; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
-  .nav .end { margin-left:auto; min-width:20px; height:20px; border-radius:6px; background:var(--chip); display:grid; place-items:center; font-size:11px; color:var(--muted); }
-  .cap { font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); padding:0 10px 8px; }
-  .pin { margin-top:auto; background:var(--card); border-radius:12px; padding:10px; display:block; }
-  .pin .cap { padding:0 0 8px; }
-  .pin img { width:100%; height:118px; object-fit:cover; border-radius:8px; display:block; }
-  .pin b { display:flex; justify-content:space-between; gap:8px; margin-top:10px; font-size:13px; font-weight:600; line-height:1.4; letter-spacing:-.01em; }
-  .loop { text-align:center; }
-  .loop p { font-size:14px; font-weight:600; letter-spacing:-.02em; margin-bottom:10px; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; height:42px; padding:0 20px; border-radius:11px; background:var(--ink); color:#fff; font-size:14px; font-weight:600; letter-spacing:-.02em; border:none; cursor:pointer; }
-  .btn.light { background:var(--card); color:var(--ink); }
-  .loop .btn { width:100%; height:38px; font-size:13px; }
-  .arrow { flex:none; width:20px; height:20px; border-radius:6px; background:var(--chip); display:grid; place-items:center; font-size:11px; color:#55524e; }
+    html.dark {
+      --bg: #141312;
+      --side: #1a1917;
+      --card: #211f1d;
+      --card-hover: #282623;
+      --chip: #2d2a27;
+      --chip-hover: #383531;
+      --ink: #f3f1ee;
+      --ink-2: #d6d2cc;
+      --muted: #9a948c;
+      --line: rgba(243, 241, 238, 0.09);
+      --line-strong: rgba(243, 241, 238, 0.2);
+      --accent: #f3f1ee;
+      --accent-ink: #141312;
+      --f1: #e5534b;
+      --note-cream: #2d291f;
+      --note-sage: #222922;
+      --note-clay: #2e2420;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+      --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.48);
+    }
 
-  /* 主內容 */
-  main { margin-left:var(--side-w); padding:0 24px 40px; }
-  .inner { max-width:1180px; margin:0 auto; }
-  .pill { display:inline-block; padding:5px 11px; border-radius:99px; background:var(--chip); font-size:12px; font-weight:600; letter-spacing:-.01em; }
-  h1, h2 { font-weight:500; letter-spacing:-.045em; line-height:1.12; }
-  h1 { font-size:clamp(36px,4.6vw,64px); }
-  h2 { font-size:clamp(28px,3.2vw,40px); }
+    *, *::before, *::after { box-sizing: border-box; }
 
-  .hero { text-align:center; padding:clamp(56px,10vh,96px) 0 clamp(48px,8vh,80px); }
-  .hero h1 { margin-top:20px; }
-  .hero p { margin:20px auto 0; max-width:32em; font-size:15.5px; line-height:1.8; color:#55524e; font-weight:400; }
-  .hero .btns { display:flex; justify-content:center; gap:10px; margin-top:26px; }
+    html { scroll-behavior: smooth; font-size: 16px; }
 
-  .tools { display:flex; justify-content:space-between; gap:12px; margin-bottom:16px; }
-  .search { display:flex; align-items:center; gap:8px; width:min(300px,100%); height:40px; padding:0 12px; border-radius:10px; background:var(--chip); }
-  .search svg { width:16px; height:16px; stroke:var(--muted); fill:none; stroke-width:1.8; stroke-linecap:round; }
-  .search input { flex:1; min-width:0; border:none; outline:none; background:none; font-size:13.5px; }
-  select { height:40px; min-width:150px; padding:0 12px; border-radius:10px; border:none; background:var(--chip); font-size:13.5px; cursor:pointer; }
+    body {
+      margin: 0;
+      font-family: "Manrope", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
 
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  .card { background:var(--card); border-radius:14px; padding:10px 10px 14px; display:block; transition:transform .25s ease; }
-  .card:hover { transform:translateY(-3px); }
-  .card .img { aspect-ratio:1/0.72; border-radius:8px; overflow:hidden; background:var(--bg); display:grid; place-items:center; font-size:20px; font-weight:600; letter-spacing:-.04em; color:#b5b0a8; }
-  .card img { width:100%; height:100%; object-fit:cover; display:block; }
-  .card h3 { display:flex; justify-content:space-between; gap:10px; margin:13px 4px 0; font-size:15.5px; font-weight:600; letter-spacing:-.03em; }
-  .card .meta { margin:6px 4px 0; font-size:12px; color:var(--muted); }
-  .card .desc { margin:8px 4px 0; font-size:13px; line-height:1.65; color:#55524e; font-weight:400; }
-  .none { display:none; padding:28px; text-align:center; color:var(--muted); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; }
 
-  section { scroll-margin-top:24px; }
-  .about { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,56px); align-items:start; padding-top:clamp(64px,11vh,110px); }
-  .about h1 { margin:18px 0 22px; }
-  .about p { font-size:15.5px; line-height:1.85; color:#2b2927; margin-bottom:16px; max-width:30em; }
-  .frame { background:var(--card); border-radius:16px; padding:6px; }
-  .frame img { width:100%; aspect-ratio:1/1.05; object-fit:cover; object-position:50% 12%; border-radius:11px; display:block; }
+    .layout {
+      display: grid;
+      grid-template-columns: var(--side-w) minmax(0, 1fr);
+      min-height: 100vh;
+    }
 
-  .facts { padding-top:clamp(48px,8vh,80px); }
-  .facts h2 { margin-bottom:18px; }
-  .facts dl > div { display:flex; justify-content:space-between; gap:20px; padding:18px 0; border-bottom:1px solid var(--line); font-size:14.5px; }
-  .facts dd { text-align:right; }
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--side);
+      border-right: 1px solid var(--line);
+      padding: 24px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow-y: auto;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
 
-  .writing { padding-top:clamp(56px,9vh,90px); }
-  .writing h2 { margin-bottom:16px; }
-  .empty { padding:30px; border-radius:14px; background:var(--card); color:var(--muted); }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 4px 6px; }
 
-  .mission { margin-top:clamp(56px,9vh,90px); background:var(--soft); border-radius:16px; text-align:center; padding:clamp(40px,7vh,64px) 20px; }
-  .mission h2 { margin:18px 0 24px; }
-  footer { text-align:center; padding:44px 0 8px; font-size:12.5px; color:var(--muted); }
-  footer .logo { font-size:22px; font-weight:600; letter-spacing:-.05em; color:var(--ink); }
-  footer nav { display:flex; justify-content:center; gap:22px; margin:16px 0 12px; }
+    .monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+      position: relative;
+    }
 
-  @media (max-width:900px) {
-    aside { position:sticky; inset:auto; top:0; z-index:10; width:auto; flex-direction:row; align-items:center; gap:10px; padding:10px 14px; overflow-x:auto; }
-    .me span, .cap, .pin, .loop, .find { display:none; }
-    .nav { display:flex; gap:4px; margin-left:auto; }
-    .nav a { padding:8px 10px; white-space:nowrap; } .nav svg, .nav .end { display:none; }
-    .me { flex:none; } .me b { white-space:nowrap; }
-    main { margin-left:0; padding:0 14px 32px; }
-    .grid { grid-template-columns:1fr; }
-    .about { grid-template-columns:1fr; } .about .frame { order:-1; }
-    .tools { flex-direction:column; } .search, select { width:100%; }
-  }
-</style>
+    .monogram::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--f1);
+    }
+
+    .brand-meta strong { display: block; font-size: 15px; font-weight: 700; line-height: 1.25; }
+    .brand-meta span { display: block; font-size: 12px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+
+    .nav { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav a:hover { background: rgba(128, 128, 128, 0.08); color: var(--ink); }
+    .nav a.on { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
+    .nav-label { display: flex; align-items: center; gap: 9px; }
+    .nav-label svg { width: 15px; height: 15px; opacity: 0.82; }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav a.on .badge { color: var(--ink); }
+
+    .side-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 12px;
+      margin: 14px 0 6px;
+    }
+
+    .ext-links { display: flex; flex-direction: column; gap: 2px; }
+
+    .ext-links a, .ext-links button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      color: var(--ink-2);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      transition: background 0.16s ease;
+    }
+
+    .ext-links a:hover, .ext-links button:hover { background: rgba(128, 128, 128, 0.08); }
+
+    .side-bottom { display: flex; flex-direction: column; gap: 10px; }
+
+    .now-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .now-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .pulse-wrap { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2f9e44;
+      box-shadow: 0 0 0 0 rgba(47, 158, 68, 0.45);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(47, 158, 68, 0.45); }
+      70% { box-shadow: 0 0 0 6px rgba(47, 158, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(47, 158, 68, 0); }
+    }
+
+    .now-card p { margin: 0; font-size: 12.5px; line-height: 1.48; color: var(--ink-2); }
+    .now-time { margin-top: 7px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .side-actions { display: flex; gap: 8px; }
+
+    .btn-primary {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.16s ease;
+    }
+
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.14s ease;
+    }
+
+    .btn-ghost:hover { background: var(--card-hover); transform: translateY(-1px); }
+    .btn-icon { width: 40px; padding: 0; flex: 0 0 40px; }
+
+    /* Mobile top bar */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--side);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mobile-bar .brand { padding: 0; gap: 9px; }
+    .mobile-bar .monogram { width: 34px; height: 34px; border-radius: 9px; font-size: 12.5px; }
+    .mobile-bar .brand-meta strong { font-size: 14px; }
+    .mobile-bar .brand-meta span { display: none; }
+
+    .mobile-nav-scroll {
+      display: none;
+      position: sticky;
+      top: 55px;
+      z-index: 35;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 14px;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mobile-nav-scroll::-webkit-scrollbar { display: none; }
+    .mobile-nav-scroll a {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--muted);
+    }
+    .mobile-nav-scroll a.on { background: var(--accent); color: var(--accent-ink); }
+
+    /* Main */
+    .main {
+      padding: 36px clamp(18px, 4vw, 56px) 72px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    section { scroll-margin-top: 28px; margin-bottom: 72px; }
+
+    /* Hero */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: clamp(28px, 5vw, 52px);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -35% auto;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 50, 43, 0.08), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--chip);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--f1); }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      max-width: 22ch;
+    }
+
+    .hero p {
+      margin: 0 0 24px;
+      font-size: clamp(0.98rem, 1.35vw, 1.07rem);
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-2);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .hero-tag:hover { background: var(--chip); }
+
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .sec-index {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .sec-head p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+    /* Controls */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .search-wrap { position: relative; flex: 1 1 240px; max-width: 320px; }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      padding: 9px 12px 9px 36px;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.14); }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--chip);
+      color: var(--ink-2);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .pill:hover { background: var(--chip-hover); }
+    .pill.active { background: var(--accent); color: var(--accent-ink); }
+
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+      background: var(--card-hover);
+      box-shadow: 0 8px 24px rgba(13, 13, 13, 0.08);
+    }
+
+    .card-cover {
+      height: 102px;
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+    }
+
+    .cover-warm { background: linear-gradient(135deg, #e7e2db 0%, #f5f2ed 100%); color: #1c1a17; }
+    .cover-stone { background: linear-gradient(135deg, #dde0dc 0%, #f2f3f0 100%); color: #1d221d; }
+    .cover-clay { background: linear-gradient(135deg, #e8d9d2 0%, #f6eeea 100%); color: #2b1d17; }
+    .cover-slate { background: linear-gradient(135deg, #d7dce2 0%, #eef1f4 100%); color: #192028; }
+    .cover-amber { background: linear-gradient(135deg, #ece0cc 0%, #f8f3e8 100%); color: #2d2314; }
+    .cover-ink { background: linear-gradient(135deg, #1b1a18 0%, #34312c 100%); color: #f6f4f0; }
+
+    html.dark .cover-warm { background: linear-gradient(135deg, #2d2a26 0%, #23211e 100%); color: #f3f1ee; }
+    html.dark .cover-stone { background: linear-gradient(135deg, #242b25 0%, #1e221f 100%); color: #edf2ed; }
+    html.dark .cover-clay { background: linear-gradient(135deg, #352722 0%, #261e1b 100%); color: #f7eae4; }
+    html.dark .cover-slate { background: linear-gradient(135deg, #232a32 0%, #1c2026 100%); color: #ebf0f5; }
+    html.dark .cover-amber { background: linear-gradient(135deg, #342c1e 0%, #252019 100%); color: #f7f0e2; }
+
+    .cover-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.72; }
+    .cover-glyph { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; opacity: 0.92; }
+
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      background: var(--chip);
+      color: var(--ink-2);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .card h3 { margin: 0; font-size: 1.03rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.35; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; flex: 1; }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--card);
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Project Cards */
+    .project-card { cursor: default; }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .project-icon { width: 40px; height: 40px; border-radius: 11px; background: var(--chip); display: grid; place-items: center; font-size: 1.15rem; flex-shrink: 0; }
+    .project-actions { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      transition: opacity 0.16s ease;
+    }
+    .link-btn:hover { opacity: 0.86; }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--chip);
+      color: var(--ink-2);
+      border: 0;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .copy-btn:hover { background: var(--chip-hover); }
+
+    /* Writing */
+    .note-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .note-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .note-row:hover { transform: translateY(-1px); border-color: var(--line-strong); background: var(--card-hover); }
+    .note-row h3 { margin: 5px 0 4px; font-size: 1.02rem; font-weight: 700; }
+    .note-row p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .note-side { text-align: right; flex-shrink: 0; font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+    /* Sticky Notes (Guestbook) */
+    .sticky-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sticky-form-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .sticky-form-card h3 { margin: 0 0 4px; font-size: 1rem; font-weight: 700; }
+    .sticky-form-card p { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+
+    .sticky-input, .sticky-textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .sticky-textarea { min-height: 88px; resize: vertical; }
+
+    .sticky-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sticky-wall {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .sticky-note {
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 126px;
+    }
+
+    .sticky-note.cream { background: var(--note-cream); }
+    .sticky-note.sage { background: var(--note-sage); }
+    .sticky-note.clay { background: var(--note-clay); }
+    .sticky-note p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+
+    .sticky-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .sticky-del {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 11.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .sticky-del:hover { background: rgba(128, 128, 128, 0.14); color: var(--ink); }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; }
+    .about-card, .facts-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-card h3, .facts-card h3 { margin: 0 0 12px; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; }
+    .about-card p { margin: 0 0 13px; color: var(--ink-2); font-size: 14.5px; line-height: 1.75; }
+    .about-card p:last-child { margin-bottom: 0; }
+
+    .facts-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+    .facts-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .facts-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .facts-list span { color: var(--muted); flex-shrink: 0; }
+    .facts-list strong { text-align: right; font-weight: 600; }
+
+    /* F1 Card */
+    .f1-card {
+      margin-top: 18px;
+      background: #141312;
+      color: #f3f1ee;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .f1-card h4 { margin: 4px 0 6px; font-size: 1.05rem; font-weight: 700; }
+    .f1-card p { margin: 0; font-size: 13px; color: #a9a29a; max-width: 56ch; }
+    .f1-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #ff7a72; }
+
+    .f1-toggle { display: flex; gap: 6px; background: rgba(255, 255, 255, 0.07); padding: 4px; border-radius: 10px; }
+    .f1-toggle button {
+      background: transparent;
+      border: 0;
+      color: #b5aea6;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .f1-toggle button.active { background: #f3f1ee; color: #141312; }
+
+    /* CTA Footer */
+    .cta-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(28px, 4vw, 44px);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .cta-box h2 { margin: 0 0 10px; font-size: clamp(1.35rem, 2.5vw, 1.9rem); font-weight: 800; letter-spacing: -0.025em; }
+    .cta-box p { margin: 0 auto 22px; max-width: 48ch; color: var(--muted); font-size: 14.5px; }
+    .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(13, 13, 13, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      width: min(640px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      animation: pop 0.18s ease-out;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .modal-close:hover { background: var(--chip); }
+    .modal h3 { margin: 6px 0 4px; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .modal-body { font-size: 14.5px; line-height: 1.78; color: var(--ink-2); }
+    .modal-body ul { padding-left: 20px; margin: 12px 0; }
+    .modal-body li { margin-bottom: 6px; }
+
+    .reader-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .form-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .form-field label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .form-field textarea { min-height: 120px; resize: vertical; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #141312;
+      color: #f3f1ee;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+    }
+    html.dark .toast { background: #f3f1ee; color: #141312; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1020px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sticky-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mobile-bar { display: flex; }
+      .mobile-nav-scroll { display: flex; }
+      .main { padding: 20px 16px 56px; }
+      section { scroll-margin-top: 112px; margin-bottom: 52px; }
+      .about-grid, .grid-3, .grid-2, .sticky-wall { grid-template-columns: 1fr; }
+      .note-row { flex-direction: column; gap: 8px; }
+      .note-side { text-align: left; }
+    }
+  </style>
 </head>
 <body>
-<aside>
-  <a class="me" href="#home"><img src="photo-portrait.jpg" alt="" /><div><b>Royee Chu</b><span>清華經濟｜Shopee Xpress</span></div></a>
-  <div class="nav" id="nav">
-    <a class="on" href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>首頁</a>
-    <a href="#about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2.3 3.2-3.5 5.500-3.500s4.300 1.200 5.500 3.500"/></svg>關於</a>
-    <a href="#writing"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>文章<span class="end">0</span></a>
-  </div>
-  <div class="nav find">
-    <p class="cap">找到我</p>
-    <a href="https://www.linkedin.com/in/royee-chu-734694321/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="3"/><path d="M8 10.500V16M8 7.800v.1M12 16v-5.500M12 13c0-1.600 1-2.600 2.300-2.600S16.500 11.300 16.500 13v3"/></svg>LinkedIn<span class="end">↗</span></a>
-    <a href="https://github.com/s1teeey" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.300-4-2-6-2.500M15 21v-3.300c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 3 5.400 3.300 5.400 3.300a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.700c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/></svg>GitHub<span class="end">↗</span></a>
-    <a href="mailto:ju4t4r1@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M4 7.500l8 6 8-6"/></svg>Email<span class="end">↗</span></a>
-  </div>
-  <a class="pin" href="#about"><p class="cap">現在</p><img src="photo-talk.jpg" alt="" /><b>清華大四，同時在 Shopee Xpress 實習<span class="arrow">↗</span></b></a>
-  <div class="loop"><p>想聊聊嗎</p><a class="btn" href="mailto:ju4t4r1@gmail.com">寫信給我</a></div>
-</aside>
+  <div class="layout">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="monogram" aria-hidden="true">R1</div>
+          <div class="brand-meta">
+            <strong>Royee Chu</strong>
+            <span>供應鏈探索 · 網站創作</span>
+          </div>
+        </div>
 
-<main><div class="inner">
-  <section class="hero" id="home">
-    <span class="pill">Royee 的個人網站</span>
-    <h1>供應鏈、F1，<br />和路上學到的事。</h1>
-    <p>我是 Royee，清華經濟系大四，想往供應鏈發展，也是 F1 車迷。這裡放我的經歷、筆記和想法。</p>
-    <div class="btns"><a class="btn" href="#about">關於我</a><a class="btn light" href="#writing">讀文章</a></div>
-  </section>
+        <nav class="nav" aria-label="主導覽">
+          <a href="#home" data-nav="home" class="on">
+            <span class="nav-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+              首頁
+            </span>
+          </a>
+          <a href="#work" data-nav="work">
+            <span class="nav-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+              做過的事
+            </span>
+            <span class="badge" id="nav-work-count">8</span>
+          </a>
+          <a href="#projects" data-nav="projects">
+            <span class="nav-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              作品集
+            </span>
+            <span class="badge">5</span>
+          </a>
+          <a href="#writing" data-nav="writing">
+            <span class="nav-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              文章
+            </span>
+            <span class="badge" id="nav-note-count">4</span>
+          </a>
+          <a href="#guestbook" data-nav="guestbook">
+            <span class="nav-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              便利貼
+            </span>
+          </a>
+          <a href="#about" data-nav="about">
+            <span class="nav-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-3.8 5-6 8-6s6.2 2.2 8 6"/></svg>
+              關於
+            </span>
+          </a>
+        </nav>
 
-  <div class="tools">
-    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></svg><input id="q" type="search" placeholder="搜尋…" aria-label="搜尋經歷" /></label>
-    <select id="kind" aria-label="類別"><option value="">全部</option><option>學校</option><option>實習</option><option>社團與服務</option></select>
-  </div>
-  <div class="grid" id="grid">
-    <a class="card" data-kind="實習" href="#about"><div class="img">Shopee Xpress</div><h3>Shopee Xpress<span class="arrow">↗</span></h3><p class="meta">實習 • 2026.08 — 現在</p><p class="desc">專案管理實習生。</p></a>
-    <a class="card" data-kind="學校" href="#about"><div class="img"><img src="photo-talk.jpg" alt="" /></div><h3>國立清華大學<span class="arrow">↗</span></h3><p class="meta">學校 • 2025.02 — 現在</p><p class="desc">經濟學系。轉學生聯誼會會長、管理顧問社人才長、AIESEC 招募經理。</p></a>
-    <a class="card" data-kind="實習" href="#about"><div class="img">Taiwan Mobile</div><h3>台灣大哥大<span class="arrow">↗</span></h3><p class="meta">實習 • 2026 夏</p><p class="desc">採購處採購實習生。</p></a>
-    <a class="card" data-kind="社團與服務" href="#about"><div class="img"><img src="photo-camp.jpg" alt="" /></div><h3>科系探索營隊輔<span class="arrow">↗</span></h3><p class="meta">社團與服務 • 啟夢教育</p><p class="desc">帶高中生認識大學科系。</p></a>
-    <a class="card" data-kind="社團與服務" href="#about"><div class="img"><img src="photo-story.jpg" alt="" /></div><h3>英文繪本說書人<span class="arrow">↗</span></h3><p class="meta">社團與服務 • 平興幼兒園</p><p class="desc">唸英文繪本給小朋友聽。</p></a>
-    <a class="card" data-kind="學校" href="#about"><div class="img">NCU</div><h3>國立中央大學<span class="arrow">↗</span></h3><p class="meta">學校 • 2023.09 — 2025.01</p><p class="desc">經濟學系。校書卷獎、系書卷獎、管理學院院長獎。</p></a>
-  </div>
-  <p class="none" id="none">找不到符合的項目。</p>
+        <div class="side-section-title">Links</div>
+        <div class="ext-links">
+          <a href="https://github.com/s1teeey" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span style="color:var(--muted)">↗</span></a>
+          <a href="https://s1teeey.github.io/" target="_blank" rel="noopener noreferrer"><span>Live Site</span><span style="color:var(--muted)">↗</span></a>
+          <button type="button" id="copy-email-side"><span>ju4t4r1@gmail.com</span><span style="color:var(--muted)">複製</span></button>
+        </div>
+      </div>
 
-  <section class="about" id="about">
-    <div>
-      <span class="pill">關於我</span>
-      <h1>嗨，我是 Royee。</h1>
-      <p>我在國立清華大學讀經濟系，今年大四，目前在 Shopee Xpress 當專案管理實習生，之前在台灣大哥大採購處實習。</p>
-      <p>接下來想往供應鏈發展。課餘時間我會看 F1。</p>
+      <div class="side-bottom">
+        <div class="now-card">
+          <div class="now-head">
+            <span class="pulse-wrap"><span class="pulse-dot"></span>籌備中</span>
+            <span>Taiwan</span>
+          </div>
+          <p>正在整理這幾年做過的事、寫過的筆記與小網站，目標 2027 年 2 月 1 日正式上線。</p>
+          <div class="now-time" id="taipei-clock">台北時間 --:--</div>
+        </div>
+        <div class="side-actions">
+          <a class="btn-primary" href="mailto:ju4t4r1@gmail.com">寫信給我</a>
+          <button type="button" class="btn-ghost btn-icon" id="theme-toggle-desk" aria-label="切換深淺色主題" title="切換深淺色主題">
+            <span id="theme-icon-desk">☾</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Sticky Bar -->
+    <div class="mobile-bar">
+      <div class="brand">
+        <div class="monogram" aria-hidden="true">R1</div>
+        <div class="brand-meta"><strong>Royee Chu</strong></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn-ghost btn-icon" style="width:36px;height:36px;flex:0 0 36px;" id="theme-toggle-mob" aria-label="切換深淺色主題">
+          <span id="theme-icon-mob">☾</span>
+        </button>
+        <a class="btn-primary" style="padding:7px 12px;font-size:12.5px;" href="mailto:ju4t4r1@gmail.com">聯絡</a>
+      </div>
     </div>
-    <div class="frame"><img src="photo-portrait.jpg" alt="Royee Chu" /></div>
-  </section>
+    <nav class="mobile-nav-scroll" aria-label="行動版導覽">
+      <a href="#home" data-nav="home" class="on">首頁</a>
+      <a href="#work" data-nav="work">做過的事</a>
+      <a href="#projects" data-nav="projects">作品集</a>
+      <a href="#writing" data-nav="writing">文章</a>
+      <a href="#guestbook" data-nav="guestbook">便利貼</a>
+      <a href="#about" data-nav="about">關於</a>
+    </nav>
 
-  <section class="facts">
-    <h2>快問快答</h2>
-    <dl>
-      <div><dt>所在地</dt><dd>台灣</dd></div>
-      <div><dt>現在</dt><dd>清華經濟系大四｜Shopee Xpress 專案管理實習生</dd></div>
-      <div><dt>想去的方向</dt><dd>供應鏈</dd></div>
-      <div><dt>興趣</dt><dd>F1</dd></div>
-      <div><dt>高中</dt><dd>華東台商子女學校</dd></div>
-    </dl>
-  </section>
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Hero -->
+      <section id="home">
+        <div class="hero">
+          <div class="eyebrow-row">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Royee 的個人網站</span>
+            <span class="eyebrow" id="launch-badge">目標 2027.02.01 上線</span>
+          </div>
+          <h1>供應鏈、F1，<br />和路上學到的事。</h1>
+          <p>嗨，我是 Royee Chu。這個網站不打算按學歷或履歷表分類，而是直接把我做過的事擺在一起——採購實習、社會服務、社群參與，還有做給大家用的小網站。</p>
 
-  <section class="writing" id="writing">
-    <h2>文章</h2>
-    <p class="empty">還沒有文章，敬請期待。</p>
-  </section>
+          <div class="hero-tags" aria-label="快速跳轉主題">
+            <button type="button" class="hero-tag" data-jump-topic="供應鏈與採購"># 供應鏈與採購</button>
+            <button type="button" class="hero-tag" data-jump-topic="社會服務"># 社會服務</button>
+            <button type="button" class="hero-tag" data-jump-topic="校園與社群"># 校園與社群</button>
+            <button type="button" class="hero-tag" data-jump-topic="學習與研究"># 學習與研究</button>
+          </div>
 
-  <div class="mission">
-    <span class="pill">接下來</span>
-    <h2>想進入供應鏈領域，<br />歡迎找我聊聊。</h2>
-    <a class="btn" href="mailto:ju4t4r1@gmail.com">寫信給我</a>
+          <div class="hero-cta">
+            <a class="btn-primary" style="flex:0 0 auto;padding:11px 20px;" href="#work">看我做過的事</a>
+            <a class="btn-ghost" style="padding:11px 20px;" href="#projects">逛做出來的網站</a>
+            <button type="button" class="btn-ghost" style="padding:11px 16px;" id="copy-email-hero">複製 Email</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 · Work by Theme (Event-based, NOT split by university) -->
+      <section id="work">
+        <div class="sec-head">
+          <div>
+            <span class="sec-index">01 · What I Did</span>
+            <h2>做過的事</h2>
+            <p>不按學校切分，直接依事情的主題整理——點擊卡片看當時在做什麼。</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="text" class="search-input" id="work-search" placeholder="搜尋關鍵字：採購、教會、繪本、營隊..." />
+          </div>
+          <div class="pills" id="work-filters" role="group" aria-label="主題篩選">
+            <button type="button" class="pill active" data-topic="全部">全部</button>
+            <button type="button" class="pill" data-topic="社會服務">社會服務</button>
+            <button type="button" class="pill" data-topic="供應鏈與採購">供應鏈與採購</button>
+            <button type="button" class="pill" data-topic="校園與社群">校園與社群</button>
+            <button type="button" class="pill" data-topic="學習與研究">學習與研究</button>
+          </div>
+        </div>
+
+        <div class="grid-3" id="work-grid"></div>
+        <div class="empty-state" id="work-empty">找不到符合條件的項目，換個關鍵字試試看。</div>
+      </section>
+
+      <!-- 02 · Projects -->
+      <section id="projects">
+        <div class="sec-head">
+          <div>
+            <span class="sec-index">02 · Selected Projects</span>
+            <h2>做出來的網站</h2>
+            <p>把 README 裡收錄的 5 個 GitHub Pages 子網站整理在同一頁。</p>
+          </div>
+          <div class="pills" id="proj-filters" role="group" aria-label="作品分類">
+            <button type="button" class="pill active" data-cat="全部">全部</button>
+            <button type="button" class="pill" data-cat="申請經驗">申請經驗</button>
+            <button type="button" class="pill" data-cat="工具">工具</button>
+            <button type="button" class="pill" data-cat="社群">社群</button>
+          </div>
+        </div>
+        <div class="grid-3" id="proj-grid"></div>
+      </section>
+
+      <!-- 03 · Writing -->
+      <section id="writing">
+        <div class="sec-head">
+          <div>
+            <span class="sec-index">03 · Journal & Notes</span>
+            <h2>文章與筆記</h2>
+            <p>既有分享專頁與寫作草稿都在這裡，也可以直接新增本機草稿。</p>
+          </div>
+          <button type="button" class="btn-primary" style="flex:0 0 auto;padding:9px 14px;font-size:13px;" id="open-compose-btn">+ 新增草稿筆記</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="pills" id="note-filters" role="group" aria-label="文章分類">
+            <button type="button" class="pill active" data-tag="全部">全部</button>
+            <button type="button" class="pill" data-tag="申請分享">申請分享</button>
+            <button type="button" class="pill" data-tag="供應鏈">供應鏈</button>
+            <button type="button" class="pill" data-tag="F1 策略">F1 策略</button>
+            <button type="button" class="pill" data-tag="生活">生活</button>
+          </div>
+        </div>
+
+        <div class="note-list" id="note-list"></div>
+        <div class="empty-state" id="note-empty">這個分類目前還沒有筆記，點右上角「+ 新增草稿筆記」寫一篇吧。</div>
+      </section>
+
+      <!-- 04 · Guestbook Sticky Notes -->
+      <section id="guestbook">
+        <div class="sec-head">
+          <div>
+            <span class="sec-index">04 · Guestbook</span>
+            <h2>留言便利貼</h2>
+            <p>留下一句話、回饋或打招呼，會暫存在目前瀏覽器的便利貼牆上。</p>
+          </div>
+        </div>
+
+        <div class="sticky-layout">
+          <form class="sticky-form-card" id="sticky-form">
+            <h3>貼一張便利貼</h3>
+            <p>新留言可以隨時在這台瀏覽器刪除。</p>
+            <input type="text" class="sticky-input" id="sticky-name" maxlength="24" placeholder="你的名字或暱稱（選填）" />
+            <textarea class="sticky-textarea" id="sticky-text" maxlength="160" required placeholder="想對 Royee 說的話、網站建議，或是最近看到的有趣事..."></textarea>
+            <div class="sticky-foot">
+              <span id="sticky-count">0 / 160</span>
+              <button type="submit" class="btn-primary" style="flex:0 0 auto;padding:8px 14px;font-size:12.5px;">貼上便利貼 →</button>
+            </div>
+          </form>
+
+          <div class="sticky-wall" id="sticky-wall"></div>
+        </div>
+      </section>
+
+      <!-- 05 · About -->
+      <section id="about">
+        <div class="sec-head">
+          <div>
+            <span class="sec-index">05 · About Me</span>
+            <h2>關於我</h2>
+            <p>學歷放在這裡當作背景脈絡，重點還是放在做過的事與想去的方向。</p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>簡短介紹</h3>
+            <p>我是 Royee Chu，高中畢業於華東台商子女學校，大學讀經濟學系（曾就讀中央大學，2025 年 2 月寒轉至清華大學）。</p>
+            <p>與其把自己框在科系標籤裡，我更喜歡用「做過的事情」來介紹自己：進過台灣大哥大採購處實習、在教會與幼兒園和營隊參與社會服務、帶過社團與招募，也動手寫了好幾個整理經驗與日常工具的小網站。</p>
+            <p>接下來想去的方向是供應鏈；平常最大的興趣是看 F1。目前正準備在 2027 年 2 月 1 日左右把這個網站完整整理上線。</p>
+          </div>
+
+          <div class="facts-card">
+            <h3>快問快答</h3>
+            <ul class="facts-list">
+              <li><span>所在地</span><strong>台灣</strong></li>
+              <li><span>主修背景</span><strong>經濟學系（清華／中央）</strong></li>
+              <li><span>想去的方向</span><strong>供應鏈</strong></li>
+              <li><span>興趣</span><strong>F1</strong></li>
+              <li><span>高中</span><strong>華東台商子女學校</strong></li>
+              <li><span>網站目標上線</span><strong>2027.02.01</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="f1-card">
+          <div>
+            <span class="f1-tag">● F1 × Supply Chain</span>
+            <h4 id="f1-title">Undercut（提前進站）＝ 提前補貨</h4>
+            <p id="f1-desc">在對手還沒反應前搶先換上新胎拉出配速優勢，代價是後段輪胎更耗損——就像為了搶交期提前拉貨，卻要承擔額外的庫存成本與預測風險。</p>
+          </div>
+          <div class="f1-toggle" role="group" aria-label="F1 策略對照">
+            <button type="button" class="active" data-strat="undercut">Undercut</button>
+            <button type="button" data-strat="overcut">Overcut</button>
+            <button type="button" data-strat="safety">Safety Car</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section>
+        <div class="cta-box">
+          <h2>想聊聊供應鏈、做網站，或交換想法？</h2>
+          <p>歡迎直接寫信給我，或是到上面的便利貼牆留一句話。</p>
+          <div class="cta-actions">
+            <a class="btn-primary" style="flex:0 0 auto;padding:11px 22px;" href="mailto:ju4t4r1@gmail.com">寫信給 Royee</a>
+            <button type="button" class="btn-ghost" style="padding:11px 20px;" id="copy-email-cta">複製 ju4t4r1@gmail.com</button>
+          </div>
+        </div>
+
+        <footer>
+          <span>© 2027 Royee Chu</span>
+          <span>Launching Feb 1, 2027 · s1teeey.github.io</span>
+        </footer>
+      </section>
+    </main>
   </div>
 
-  <footer>
-    <div class="logo">Royee Chu</div>
-    <nav><a href="#home">首頁</a><a href="#about">關於</a><a href="#writing">文章</a></nav>
-    <p>© 2026 Royee Chu</p>
-  </footer>
-</div></main>
+  <!-- Detail / Reader Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="chip" id="modal-chip">標籤</span>
+          <h3 id="modal-title">標題</h3>
+          <div style="font-size:12.5px;color:var(--muted);" id="modal-sub">副標題</div>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="關閉">×</button>
+      </div>
+      <div class="reader-controls" id="reader-controls" style="display:none;">
+        <span style="font-size:12px;color:var(--muted);margin-right:4px;">字級</span>
+        <button type="button" class="pill" id="font-dec">A-</button>
+        <button type="button" class="pill" id="font-inc">A+</button>
+        <span style="margin-left:auto;font-size:12px;color:var(--muted);" id="modal-read-time"></span>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div id="modal-footer" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;"></div>
+    </div>
+  </div>
 
-<script>
-  // 搜尋與類別篩選
-  const q = document.getElementById('q'), kind = document.getElementById('kind'), none = document.getElementById('none')
-  const cards = [...document.querySelectorAll('#grid .card')]
-  function filter() {
-    const t = q.value.trim().toLowerCase(); let shown = 0
-    cards.forEach((c) => {
-      const ok = (!kind.value || c.dataset.kind === kind.value) && (!t || c.textContent.toLowerCase().includes(t))
-      c.style.display = ok ? '' : 'none'; if (ok) shown++
-    })
-    none.style.display = shown ? 'none' : 'block'
-  }
-  q.addEventListener('input', filter); kind.addEventListener('change', filter)
+  <!-- Compose Draft Modal -->
+  <div class="modal-backdrop" id="compose-backdrop" role="dialog" aria-modal="true" aria-labelledby="compose-title">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="chip">本機草稿</span>
+          <h3 id="compose-title">新增文章草稿</h3>
+          <div style="font-size:12.5px;color:var(--muted);">儲存在你的瀏覽器中，重新整理後仍會保留。</div>
+        </div>
+        <button type="button" class="modal-close" id="compose-close" aria-label="關閉">×</button>
+      </div>
+      <form id="compose-form">
+        <div class="form-field">
+          <label for="draft-title">標題</label>
+          <input id="draft-title" type="text" required placeholder="例如：從採購實習看見的供應鏈節奏" />
+        </div>
+        <div class="form-field">
+          <label for="draft-tag">分類</label>
+          <select id="draft-tag">
+            <option value="供應鏈">供應鏈</option>
+            <option value="申請分享">申請分享</option>
+            <option value="F1 策略">F1 策略</option>
+            <option value="生活">生活</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="draft-summary">一句話摘要</label>
+          <input id="draft-summary" type="text" required placeholder="簡短說明這篇筆記想記錄什麼..." />
+        </div>
+        <div class="form-field">
+          <label for="draft-content">內文</label>
+          <textarea id="draft-content" required placeholder="寫下你的想法、重點或觀察..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" class="btn-ghost" id="compose-cancel">取消</button>
+          <button type="submit" class="btn-primary" style="flex:0 0 auto;">儲存並預覽</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-  // 側邊欄跟著捲動位置亮起
-  const links = [...document.querySelectorAll('#nav a')]
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id))
-  }), { rootMargin: '-40% 0px -55% 0px' })
-  ;['home', 'about', 'writing'].forEach((id) => io.observe(document.getElementById(id)))
-</script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const EMAIL = "ju4t4r1@gmail.com";
+
+      const works = [
+        {
+          id: "twm",
+          title: "台灣大哥大｜採購處實習",
+          subtitle: "採購實習生",
+          topic: "供應鏈與採購",
+          period: "2026 夏",
+          coverClass: "cover-amber",
+          coverTag: "PROCUREMENT · INTERN",
+          glyph: "TWM",
+          summary: "進入電信業採購處，從實務端理解供應商合作、成本結構與採購流程。",
+          highlights: [
+            "角色：採購處採購實習生。",
+            "期間：2026 暑期。",
+            "收穫：確立自己想往供應鏈領域繼續發展的方向。"
+          ],
+          tags: ["採購", "供應鏈", "實習"]
+        },
+        {
+          id: "church",
+          title: "Faith 區｜分區聚會與教會服事",
+          subtitle: "教會社群參與",
+          topic: "社會服務",
+          period: "持續參與",
+          coverClass: "cover-warm",
+          coverTag: "SERVICE · COMMUNITY",
+          glyph: "FAITH",
+          summary: "參與教會分區聚會與社群服事，並製作專頁協助整理聚會資訊。",
+          highlights: [
+            "連結了聚會資訊整理網站 Faith-Gathering。",
+            "希望把教會裡的服事與彼此陪伴記錄在「社會服務」這一塊。"
+          ],
+          externalUrl: "https://s1teeey.github.io/Faith-Gathering/",
+          tags: ["教會", "社會服務", "社群"]
+        },
+        {
+          id: "story",
+          title: "英文繪本說書人",
+          subtitle: "平興幼兒園",
+          topic: "社會服務",
+          period: "志工服務",
+          coverClass: "cover-stone",
+          coverTag: "SERVICE · STORYTELLING",
+          glyph: "ABC",
+          summary: "唸英文繪本給小朋友聽，用故事與互動建立孩子對英文的第一份好感。",
+          highlights: [
+            "場域：平興幼兒園。",
+            "內容：挑選繪本並設計互動節奏，讓小朋友在故事裡接觸英文。"
+          ],
+          tags: ["說故事", "英文繪本", "社會服務"]
+        },
+        {
+          id: "camp",
+          title: "科系探索營隊輔",
+          subtitle: "啟夢教育",
+          topic: "社會服務",
+          period: "志工與引導",
+          coverClass: "cover-clay",
+          coverTag: "SERVICE · EDUCATION",
+          glyph: "CAMP",
+          summary: "帶高中生認識大學科系，透過引導與經驗分享幫助學弟妹釐清方向。",
+          highlights: [
+            "單位：啟夢教育。",
+            "內容：陪伴高中生探索不同學群，練習傾聽、引導與清晰表達。"
+          ],
+          tags: ["帶營隊", "啟夢教育", "社會服務"]
+        },
+        {
+          id: "transfer-assoc",
+          title: "轉學生聯誼會會長",
+          subtitle: "社群經營與經驗傳承",
+          topic: "校園與社群",
+          period: "幹部經歷",
+          coverClass: "cover-ink",
+          coverTag: "LEADERSHIP · COMMUNITY",
+          glyph: "LEAD",
+          summary: "凝聚轉學生社群、舉辦交流活動，陪伴新同學適應環境。",
+          highlights: [
+            "角色：轉學生聯誼會會長。",
+            "補充：也把自己的寒轉經驗另外整理成公開網站分享。"
+          ],
+          externalUrl: "https://s1teeey.github.io/NTHU_Transfer/",
+          tags: ["轉學生", "會長", "社群"]
+        },
+        {
+          id: "consulting-club",
+          title: "管理顧問社人才長",
+          subtitle: "人才培育與組織運作",
+          topic: "校園與社群",
+          period: "幹部經歷",
+          coverClass: "cover-slate",
+          coverTag: "TEAM · TALENT",
+          glyph: "CASE",
+          summary: "負責社團人才培育與運作協調，練習把不同背景的夥伴組織起來。",
+          highlights: [
+            "角色：管理顧問社人才長。",
+            "重點：協助規劃社團內部人才育成與團隊協作。"
+          ],
+          tags: ["管顧社", "人才長", "團隊"]
+        },
+        {
+          id: "aiesec",
+          title: "AIESEC 招募經理",
+          subtitle: "選才與候選人溝通",
+          topic: "校園與社群",
+          period: "幹部經歷",
+          coverClass: "cover-amber",
+          coverTag: "ORG · RECRUITING",
+          glyph: "HR",
+          summary: "推動招募流程與溝通，累積跨背景交流與認識人的實戰經驗。",
+          highlights: [
+            "角色：AIESEC 招募經理。",
+            "內容：執行招募流程、安排面談與候選人互動。"
+          ],
+          tags: ["AIESEC", "招募", "溝通"]
+        },
+        {
+          id: "econ-awards",
+          title: "經濟分析與學業紀錄",
+          subtitle: "校書卷獎・系書卷獎・管理學院院長獎",
+          topic: "學習與研究",
+          period: "大學期間",
+          coverClass: "cover-slate",
+          coverTag: "ECONOMICS · HONORS",
+          glyph: "ECON",
+          summary: "以經濟學為底，透過紮實學習累積分析能力，曾獲校書卷獎、系書卷獎與管理學院院長獎。",
+          highlights: [
+            "榮譽：校書卷獎、系書卷獎、管理學院院長獎。",
+            "延伸：後續將推甄與轉學準備整理成兩個獨立分享網站。"
+          ],
+          tags: ["經濟學", "書卷獎", "院長獎"]
+        }
+      ];
+
+      const projects = [
+        { id: "bible-reader", title: "新約讀經本", cat: "工具", url: "https://s1teeey.github.io/bible-reader/", desc: "整理新約讀經進度與閱讀體驗的專屬網頁工具。", glyph: "📖" },
+        { id: "ntu-mba", title: "推甄分享｜台大商研、台大國企", cat: "申請經驗", url: "https://s1teeey.github.io/NTU_MBA-IB_Application/", desc: "完整紀錄台大商研與台大國企推甄準備的歷程與重點整理。", glyph: "🎓" },
+        { id: "nthu-transfer", title: "寒轉分享｜清大經濟", cat: "申請經驗", url: "https://s1teeey.github.io/NTHU_Transfer/", desc: "從中央經濟寒轉清華經濟的經驗分享，整理給想轉學的同學。", glyph: "🧭" },
+        { id: "faith-gathering", title: "Faith 區｜分區聚會", cat: "社群", url: "https://s1teeey.github.io/Faith-Gathering/", desc: "為了分區聚會資訊整理而建置的社群頁面。", glyph: "✦" },
+        { id: "my-dashboard", title: "我的工作台", cat: "工具", url: "https://s1teeey.github.io/my-dashboard/", desc: "個人日常使用的工作台入口，集中管理常用資訊與連結。", glyph: "⌘" }
+      ];
+
+      const defaultNotes = [
+        {
+          id: "note-ntu",
+          title: "推甄分享｜台大商研、台大國企（已上線專頁）",
+          tag: "申請分享",
+          date: "已發布",
+          readTime: "外部專頁",
+          summary: "整理台大商研與國企所的推甄準備脈絡，可以直接點進去閱讀完整網站內容。",
+          externalUrl: "https://s1teeey.github.io/NTU_MBA-IB_Application/",
+          body: ["這份分享已獨立部署在 GitHub Pages 上，方便後續持續更新與分享給學弟妹。", "點擊下方按鈕即可直接開啟完整網站。"]
+        },
+        {
+          id: "note-nthu",
+          title: "寒轉分享｜清大經濟（已上線專頁）",
+          tag: "申請分享",
+          date: "已發布",
+          readTime: "外部專頁",
+          summary: "記錄從中央大學經濟系寒轉到清華大學經濟系的準備經驗與心得。",
+          externalUrl: "https://s1teeey.github.io/NTHU_Transfer/",
+          body: ["這份寒轉分享已獨立架設成專屬頁面，整理了當初準備時的關鍵細節。", "點擊下方按鈕即可直接前往閱讀完整內容。"]
+        },
+        {
+          id: "note-draft-sc",
+          title: "【草稿模板】從採購實習出發：我看到的供應鏈視角",
+          tag: "供應鏈",
+          date: "草稿模板",
+          readTime: "約 2 分鐘",
+          summary: "預留的寫作框架，方便把台灣大哥大採購處實習的觀察整理成 2027.02 上線前的一篇文章。",
+          body: [
+            "這是一篇為你保留的草稿模板，你可以點選右上角「+ 新增草稿筆記」寫上自己的真實觀察。",
+            "建議結構：1. 為什麼開始對供應鏈感興趣？ 2. 在採購處學到的實務思考 3. 經濟背景怎麼幫我看懂成本與合作 4. 下一步想往哪裡走。"
+          ]
+        },
+        {
+          id: "note-draft-f1",
+          title: "【草稿模板】看 F1 教會我的資源調度與風險控管",
+          tag: "F1 策略",
+          date: "草稿模板",
+          readTime: "約 2 分鐘",
+          summary: "把平常看 F1 的進站策略與安全車判斷，延伸成生活與供應鏈的小筆記。",
+          body: [
+            "這是一篇興趣文章模板，未來寫完就能直接放到「文章與筆記」區塊。",
+            "建議切入點：從一場你印象最深的比賽出發，拆解團隊在資訊不完全下怎麼做決策。"
+          ]
+        }
+      ];
+
+      const defaultStickies = [
+        { id: "st-1", name: "Royee（站主）", text: "歡迎來到還在籌備中的個人網站！目標 2027 年 2 月 1 日正式上線，有任何想法都可以貼在這裡。", date: "置頂", tone: "cream", fixed: true },
+        { id: "st-2", name: "給自己的備忘", text: "接下來要補上四張原本的照片，還有把「社會服務」裡的教會服事、講故事跟帶營隊各自補一小段故事。", date: "2026.12", tone: "sage", fixed: true }
+      ];
+
+      const f1Strategies = {
+        undercut: {
+          title: "Undercut（提前進站）＝ 提前補貨",
+          desc: "在對手還沒反應前搶先換上新胎拉出配速優勢，代價是後段輪胎更耗損——就像為了搶交期提前拉貨，卻要承擔額外的庫存成本與預測風險。"
+        },
+        overcut: {
+          title: "Overcut（延後進站）＝ 精實庫存",
+          desc: "留在場上多跑幾圈、把現有輪胎價值榨乾，等時機更好再換胎——就像維持低庫存等待需求訊號更明確，關鍵是現場執行必須穩定不掉速。"
+        },
+        safety: {
+          title: "Safety Car（安全車進站）＝ 應變與緩衝",
+          desc: "賽道出現突發狀況時，進站時間損失大幅縮小——就像供應鏈遇到波動時，平常預留的備案與跨部門反應速度，往往決定誰能搶先回到領先集團。"
+        }
+      };
+
+      const state = {
+        workTopic: "全部",
+        workQuery: "",
+        projCat: "全部",
+        noteTag: "全部",
+        readerSize: 14.5,
+        notes: [...defaultNotes],
+        stickies: [...defaultStickies]
+      };
+
+      try {
+        const savedNotes = JSON.parse(localStorage.getItem("royee_draft_notes_v2") || "[]");
+        if (Array.isArray(savedNotes) && savedNotes.length > 0) state.notes = [...savedNotes, ...defaultNotes];
+        const savedStickies = JSON.parse(localStorage.getItem("royee_stickies_v1") || "[]");
+        if (Array.isArray(savedStickies) && savedStickies.length > 0) state.stickies = [...savedStickies, ...defaultStickies];
+      } catch (e) {}
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      let toastTimer;
+      function showToast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(`已複製 ${label || text}`),
+            () => fallbackCopy(text, label)
+          );
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(`已複製 ${label || text}`);
+        } catch (e) {
+          showToast("複製失敗，請手動複製");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      // Countdown to 2027-02-01
+      function updateLaunchBadge() {
+        const now = new Date();
+        const target = new Date("2027-02-01T00:00:00+08:00");
+        const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+        const el = $("#launch-badge");
+        if (diffDays > 0) el.textContent = `目標 2027.02.01 上線 · 剩 ${diffDays} 天`;
+        else el.textContent = "2027.02.01 正式上線";
+      }
+
+      // Render Works (event-based)
+      function renderWorks() {
+        const q = state.workQuery.trim().toLowerCase();
+        const filtered = works.filter((w) => {
+          const matchTopic = state.workTopic === "全部" || w.topic === state.workTopic;
+          const hay = [w.title, w.subtitle, w.topic, w.period, w.summary, ...w.tags, ...w.highlights].join(" ").toLowerCase();
+          return matchTopic && (!q || hay.includes(q));
+        });
+
+        $("#nav-work-count").textContent = works.length;
+        const grid = $("#work-grid");
+        const empty = $("#work-empty");
+
+        if (filtered.length === 0) {
+          grid.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        empty.style.display = "none";
+
+        grid.innerHTML = filtered.map((w) => `
+          <button type="button" class="card" data-work-id="${w.id}">
+            <div class="card-cover ${w.coverClass}">
+              <span class="cover-tag">${escapeHtml(w.coverTag)}</span>
+              <span class="cover-glyph">${escapeHtml(w.glyph)}</span>
+            </div>
+            <div class="card-meta">
+              <span class="chip">${escapeHtml(w.topic)}</span>
+              <span>${escapeHtml(w.period)}</span>
+            </div>
+            <h3>${escapeHtml(w.title)}</h3>
+            <p>${escapeHtml(w.summary)}</p>
+            <div class="card-foot">
+              <span>${escapeHtml(w.subtitle)}</span>
+              <span>→</span>
+            </div>
+          </button>
+        `).join("");
+
+        $$("[data-work-id]").forEach((el) => {
+          el.addEventListener("click", () => openWorkModal(el.dataset.workId));
+        });
+      }
+
+      // Render Projects
+      function renderProjects() {
+        const filtered = projects.filter((p) => state.projCat === "全部" || p.cat === state.projCat);
+        $("#proj-grid").innerHTML = filtered.map((p) => `
+          <article class="card project-card">
+            <div class="project-top">
+              <div class="project-icon" aria-hidden="true">${p.glyph}</div>
+              <span class="chip">${escapeHtml(p.cat)}</span>
+            </div>
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.desc)}</p>
+            <div class="project-actions">
+              <a class="link-btn" href="${p.url}" target="_blank" rel="noopener noreferrer">開啟網站 ↗</a>
+              <button type="button" class="copy-btn" data-copy-url="${p.url}">複製連結</button>
+            </div>
+          </article>
+        `).join("");
+
+        $$("[data-copy-url]").forEach((btn) => {
+          btn.addEventListener("click", () => copyText(btn.dataset.copyUrl, "網站連結"));
+        });
+      }
+
+      // Render Notes
+      function renderNotes() {
+        $("#nav-note-count").textContent = state.notes.length;
+        const filtered = state.notes.filter((n) => state.noteTag === "全部" || n.tag === state.noteTag);
+        const list = $("#note-list");
+        const empty = $("#note-empty");
+
+        if (filtered.length === 0) {
+          list.innerHTML = "";
+          empty.style.display = "block";
+          return;
+        }
+        empty.style.display = "none";
+
+        list.innerHTML = filtered.map((n) => `
+          <button type="button" class="note-row" data-note-id="${n.id}">
+            <div>
+              <span class="chip">${escapeHtml(n.tag)}</span>
+              <h3>${escapeHtml(n.title)}</h3>
+              <p>${escapeHtml(n.summary)}</p>
+            </div>
+            <div class="note-side">
+              <div>${escapeHtml(n.date)}</div>
+              <div style="margin-top:4px;font-weight:600;color:var(--ink-2);">${escapeHtml(n.readTime)} →</div>
+            </div>
+          </button>
+        `).join("");
+
+        $$("[data-note-id]").forEach((el) => {
+          el.addEventListener("click", () => openNoteModal(el.dataset.noteId));
+        });
+      }
+
+      // Render Stickies
+      function renderStickies() {
+        $("#sticky-wall").innerHTML = state.stickies.map((s) => `
+          <div class="sticky-note ${s.tone || "cream"}">
+            <p>${escapeHtml(s.text)}</p>
+            <div class="sticky-meta">
+              <span><strong>${escapeHtml(s.name || "匿名訪客")}</strong> · ${escapeHtml(s.date)}</span>
+              ${s.fixed ? "" : `<button type="button" class="sticky-del" data-del-sticky="${s.id}">刪除</button>`}
+            </div>
+          </div>
+        `).join("");
+
+        $$("[data-del-sticky]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.stickies = state.stickies.filter((x) => x.id !== btn.dataset.delSticky);
+            persistStickies();
+            renderStickies();
+            showToast("已刪除便利貼");
+          });
+        });
+      }
+
+      function persistStickies() {
+        try {
+          localStorage.setItem("royee_stickies_v1", JSON.stringify(state.stickies.filter((s) => !s.fixed)));
+        } catch (e) {}
+      }
+
+      function persistUserDrafts() {
+        try {
+          localStorage.setItem("royee_draft_notes_v2", JSON.stringify(state.notes.filter((n) => n.isUserDraft)));
+        } catch (e) {}
+      }
+
+      // Modals
+      const backdrop = $("#modal-backdrop");
+      function openWorkModal(id) {
+        const w = works.find((x) => x.id === id);
+        if (!w) return;
+        $("#reader-controls").style.display = "none";
+        $("#modal-chip").textContent = w.topic;
+        $("#modal-title").textContent = w.title;
+        $("#modal-sub").textContent = `${w.subtitle} · ${w.period}`;
+        $("#modal-body").style.fontSize = "14.5px";
+        $("#modal-body").innerHTML = `
+          <p>${escapeHtml(w.summary)}</p>
+          <ul>${w.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;">
+            ${w.tags.map((t) => `<span class="chip">#${escapeHtml(t)}</span>`).join("")}
+          </div>
+        `;
+        let footer = "";
+        if (w.externalUrl) footer += `<a class="btn-primary" style="flex:0 0 auto;" href="${w.externalUrl}" target="_blank" rel="noopener noreferrer">前往相關網站 ↗</a>`;
+        footer += `<button type="button" class="btn-ghost" id="close-modal-btn">關閉</button>`;
+        $("#modal-footer").innerHTML = footer;
+        $("#close-modal-btn").addEventListener("click", closeModal);
+        backdrop.classList.add("open");
+      }
+
+      function openNoteModal(id) {
+        const n = state.notes.find((x) => x.id === id);
+        if (!n) return;
+        $("#reader-controls").style.display = "flex";
+        $("#modal-read-time").textContent = n.readTime;
+        $("#modal-chip").textContent = n.tag;
+        $("#modal-title").textContent = n.title;
+        $("#modal-sub").textContent = n.date;
+        $("#modal-body").style.fontSize = state.readerSize + "px";
+        $("#modal-body").innerHTML = n.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+
+        let footer = "";
+        if (n.externalUrl) footer += `<a class="btn-primary" style="flex:0 0 auto;" href="${n.externalUrl}" target="_blank" rel="noopener noreferrer">前往完整專頁 ↗</a>`;
+        if (n.isUserDraft) footer += `<button type="button" class="btn-ghost" id="delete-draft-btn">刪除這篇草稿</button>`;
+        footer += `<button type="button" class="btn-ghost" id="close-modal-btn">關閉</button>`;
+        $("#modal-footer").innerHTML = footer;
+        $("#close-modal-btn").addEventListener("click", closeModal);
+        if (n.isUserDraft) {
+          $("#delete-draft-btn").addEventListener("click", () => {
+            state.notes = state.notes.filter((x) => x.id !== n.id);
+            persistUserDrafts();
+            renderNotes();
+            closeModal();
+            showToast("已刪除草稿");
+          });
+        }
+        backdrop.classList.add("open");
+      }
+
+      function closeModal() { backdrop.classList.remove("open"); }
+      $("#modal-close").addEventListener("click", closeModal);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); });
+
+      $("#font-dec").addEventListener("click", () => {
+        state.readerSize = Math.max(12.5, state.readerSize - 1);
+        $("#modal-body").style.fontSize = state.readerSize + "px";
+      });
+      $("#font-inc").addEventListener("click", () => {
+        state.readerSize = Math.min(20, state.readerSize + 1);
+        $("#modal-body").style.fontSize = state.readerSize + "px";
+      });
+
+      // Compose Draft
+      const composeBackdrop = $("#compose-backdrop");
+      const openCompose = () => composeBackdrop.classList.add("open");
+      const closeCompose = () => composeBackdrop.classList.remove("open");
+
+      $("#open-compose-btn").addEventListener("click", openCompose);
+      $("#compose-close").addEventListener("click", closeCompose);
+      $("#compose-cancel").addEventListener("click", closeCompose);
+      composeBackdrop.addEventListener("click", (e) => { if (e.target === composeBackdrop) closeCompose(); });
+
+      $("#compose-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = $("#draft-title").value.trim();
+        const tag = $("#draft-tag").value;
+        const summary = $("#draft-summary").value.trim();
+        const content = $("#draft-content").value.trim();
+        if (!title || !summary || !content) return;
+
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
+        const readMins = Math.max(1, Math.ceil(content.length / 220));
+        const newNote = {
+          id: "draft-" + Date.now(),
+          title,
+          tag,
+          date: dateStr + " · 本機草稿",
+          readTime: `約 ${readMins} 分鐘`,
+          summary,
+          body: content.split(/\n+/).filter(Boolean),
+          isUserDraft: true
+        };
+
+        state.notes.unshift(newNote);
+        persistUserDrafts();
+        state.noteTag = "全部";
+        $$("#note-filters .pill").forEach((p) => p.classList.toggle("active", p.dataset.tag === "全部"));
+        renderNotes();
+        $("#compose-form").reset();
+        closeCompose();
+        showToast("已儲存草稿筆記");
+        openNoteModal(newNote.id);
+      });
+
+      // Sticky form
+      $("#sticky-text").addEventListener("input", (e) => {
+        $("#sticky-count").textContent = `${e.target.value.length} / 160`;
+      });
+
+      $("#sticky-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const text = $("#sticky-text").value.trim();
+        const name = $("#sticky-name").value.trim() || "匿名訪客";
+        if (!text) return;
+        const tones = ["cream", "sage", "clay"];
+        const now = new Date();
+        const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
+        state.stickies.unshift({
+          id: "st-" + Date.now(),
+          name,
+          text,
+          date: dateStr,
+          tone: tones[state.stickies.length % tones.length],
+          fixed: false
+        });
+        persistStickies();
+        renderStickies();
+        $("#sticky-form").reset();
+        $("#sticky-count").textContent = "0 / 160";
+        showToast("已貼上便利貼");
+      });
+
+      // Jump from hero topic chips
+      $$("[data-jump-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const topic = btn.dataset.jumpTopic;
+          state.workTopic = topic;
+          $$("#work-filters .pill").forEach((p) => p.classList.toggle("active", p.dataset.topic === topic));
+          renderWorks();
+          $("#work").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // Filters
+      $("#work-search").addEventListener("input", (e) => {
+        state.workQuery = e.target.value;
+        renderWorks();
+      });
+
+      $$("#work-filters .pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.workTopic = btn.dataset.topic;
+          $$("#work-filters .pill").forEach((b) => b.classList.toggle("active", b === btn));
+          renderWorks();
+        });
+      });
+
+      $$("#proj-filters .pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.projCat = btn.dataset.cat;
+          $$("#proj-filters .pill").forEach((b) => b.classList.toggle("active", b === btn));
+          renderProjects();
+        });
+      });
+
+      $$("#note-filters .pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.noteTag = btn.dataset.tag;
+          $$("#note-filters .pill").forEach((b) => b.classList.toggle("active", b === btn));
+          renderNotes();
+        });
+      });
+
+      // F1 Strategy toggle
+      $$(".f1-toggle button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = f1Strategies[btn.dataset.strat];
+          if (!item) return;
+          $$(".f1-toggle button").forEach((b) => b.classList.toggle("active", b === btn));
+          $("#f1-title").textContent = item.title;
+          $("#f1-desc").textContent = item.desc;
+        });
+      });
+
+      // ESC
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeModal(); closeCompose(); }
+      });
+
+      // Email copy
+      ["#copy-email-side", "#copy-email-hero", "#copy-email-cta"].forEach((id) => {
+        const el = $(id);
+        if (el) el.addEventListener("click", () => copyText(EMAIL, "Email"));
+      });
+
+      // Theme toggle
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle("dark", dark);
+        const icon = dark ? "☀" : "☾";
+        $("#theme-icon-desk").textContent = icon;
+        $("#theme-icon-mob").textContent = icon;
+        try { localStorage.setItem("royee_theme", dark ? "dark" : "light"); } catch (e) {}
+      }
+      const savedTheme = (() => { try { return localStorage.getItem("royee_theme"); } catch (e) { return null; } })();
+      applyTheme(savedTheme === "dark");
+
+      ["#theme-toggle-desk", "#theme-toggle-mob"].forEach((id) => {
+        $(id).addEventListener("click", () => applyTheme(!document.documentElement.classList.contains("dark")));
+      });
+
+      // Taipei Clock
+      function updateClock() {
+        try {
+          const fmt = new Intl.DateTimeFormat("zh-Hant-TW", { timeZone: "Asia/Taipei", hour: "2-digit", minute: "2-digit", hour12: false });
+          $("#taipei-clock").textContent = `台北時間 ${fmt.format(new Date())}`;
+        } catch (e) {
+          $("#taipei-clock").textContent = "台北時間 (UTC+8)";
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      // Scroll Spy
+      const sections = ["home", "work", "projects", "writing", "guestbook", "about"].map((id) => document.getElementById(id)).filter(Boolean);
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              $$(`[data-nav]`).forEach((a) => a.classList.toggle("on", a.dataset.nav === id));
+            }
+          });
+        }, { rootMargin: "-30% 0px -60% 0px", threshold: 0 });
+        sections.forEach((s) => observer.observe(s));
+      }
+
+      // Init
+      updateLaunchBadge();
+      renderWorks();
+      renderProjects();
+      renderNotes();
+      renderStickies();
+    })();
+  </script>
 </body>
 </html>
