@@ -21,12 +21,15 @@ jobs:
           python-version: '3.12'
       - run: pip install -r f1/crawler/requirements.txt
       - run: python f1/crawler/fia.py
+      - run: python f1/crawler/openf1.py
+        if: always()
       - name: 有新資料時提交
+        if: always()
         run: |
           git add f1/data
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'f1: 更新 FIA 資料'
+          git commit -m 'f1: 更新賽季資料'
           git pull --rebase origin main
           git push

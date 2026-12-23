@@ -1,4 +1,6 @@
-"""每日讀取 FIA 公布的 F1 文件，整理成網站使用的 f1/data/fia.json。
+"""每日讀取 FIA 公布的 F1 文件，依賽季分別存成 f1/data/fia-<年份>.json。
+
+網站的研究範圍為 2026 年，只讀取 fia-2026.json。其他賽季的檔案僅供日後使用。
 
 - 引擎用量：最新一站的「PU elements used per driver up to now」
 - 升級零件：每一站的「Car Presentation Submissions」
@@ -21,7 +23,7 @@ import pdfplumber
 
 BASE = 'https://api.fia.com'
 INDEX = BASE + '/documents/championships/fia-formula-one-world-championship-14'
-OUT = Path(__file__).resolve().parent.parent / 'data' / 'fia.json'
+DATA = Path(__file__).resolve().parent.parent / 'data'
 AGENT = 'f1-teardown-bot/1.0 (+https://s1teeey.github.io/f1/)'
 DELAY = 10
 VERSION = 1  # 解析規則改變時加一，所有分站會重新讀取
@@ -133,16 +135,17 @@ def upgrades(data):
 
 
 def main():
-    old = json.loads(OUT.read_text()) if OUT.exists() else {}
     page = get(INDEX).decode('utf-8', 'replace')
     found, latest = events(page), documents(page)
     if not found or not latest:
         sys.exit('FIA 頁面格式可能已變更：找不到分站或文件，保留原有資料')
     season = int(re.search(r'decision-document/(\d{4})_', latest[0])[1])
+    out = DATA / f'fia-{season}.json'
+    old = json.loads(out.read_text()) if out.exists() else {}
     path = re.search(r'value="(/documents/[^"]+/season/season-%d-\d+)"' % season, page)
     if not path:
         sys.exit('FIA 頁面格式可能已變更：找不到本季的網址，保留原有資料')
-    keep = old if old.get('season') == season and old.get('version') == VERSION else {}
+    keep = old if old.get('version') == VERSION else {}
     done, pu = {e['id']: e for e in keep.get('events', [])}, keep.get('pu')
 
     for n, (i, name) in enumerate(found):
@@ -174,8 +177,8 @@ def main():
         print('沒有新資料')
         return
     new['updated'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(json.dumps(new, ensure_ascii=False, separators=(',', ':')) + '\n')
+    DATA.mkdir(exist_ok=True)
+    out.write_text(json.dumps(new, ensure_ascii=False, separators=(',', ':')) + '\n')
     print(f'已更新：{season} 年，{len(new["events"])} 站')
 
 

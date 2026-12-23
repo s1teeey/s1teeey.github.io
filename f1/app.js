@@ -276,12 +276,12 @@ function extras(L) {
   if (PHOTOS[st.sys]) L.append(add(el('div', 'cols solo'), photo(st.sys)));
   L.append(...liveBlocks(st.sys, sysName));
   const f = FLOW[st.sys]; if (f) { const o = el('ol'); for (const [a, b, r] of f[1]) o.append(add(el('li'), el('b', '', a), add(el('p', '', b + ' '), src(r)))); L.append(add(el('section', 'trip'), el('h3', '', f[0]), o)); }
-  const c = CASE[st.sys]; if (c) L.append(add(el('section', 'case'), el('span', 'kick', '案例'), el('h3', '', c.t), ...c.p.map((x, i) => add(el('p', '', x + ' '), ...(i ? c.s.slice(1) : c.s.slice(0, 1)).map(src)))));
+  for (const c of [CASE[st.sys] || []].flat()) L.append(add(el('section', 'case'), el('span', 'kick', '案例'), el('h3', '', c.t), ...c.p.map((x, i) => add(el('p', '', x + ' '), ...(i ? c.s.slice(1) : c.s.slice(0, 1)).map(src)))));
 }
 function panel() {
   const I = $('info'), L = $('plist'), S = sysOf[st.sys]; I.textContent = L.textContent = ''; wait.length = 0; $('panel').dataset.view = st.part ? 'part' : st.sys === 'all' ? 'all' : 'sys';
   if (st.part) { partView(I); return; }
-  I.append(add(el('div', 'hero'), add(el('div', 'ht'), el(st.sys === 'all' ? 'h1' : 'h2', '', st.sys === 'all' ? '拆解 2026 年 F1 賽車' : S.n), el('p', '', S.d)), thumb('sys-' + st.sys, st.sys === 'all' ? parts : parts.filter(p => p.g === st.sys), S.v)));
+  I.append(add(el('div', 'hero'), add(el('div', 'ht'), el(st.sys === 'all' ? 'h1' : 'h2', '', st.sys === 'all' ? '拆解 2026 年 F1 賽車' : S.n), el('p', '', S.d), st.sys === 'all' ? el('span', 'tag', '研究範圍：2026 年賽季') : null), thumb('sys-' + st.sys, st.sys === 'all' ? parts : parts.filter(p => p.g === st.sys), S.v)));
   const g = el('div', 'cards'); L.append(g);
   if (st.sys === 'all') for (const s of SYS.slice(1)) { const l = parts.filter(p => p.g === s.id); g.append(card('sys-' + s.id, s.n, l.length + ' 種零件', l, s.v, () => setSys(s.id))); }
   else for (const p of parts.filter(p => p.g === st.sys)) g.append(card(p.id, T[p.id].n, T[p.id].en, [p], S.v, () => pick(p.id), p.id));

@@ -1,5 +1,6 @@
 // 供應鏈內容。KIND 零件分類、K 各零件的分類、SC 採購與製造資料 [項目, 內容, 來源]、IDEA 管理重點、FLOW 流程、CASE 案例、PHOTOS 照片
 export const SSRC = {
+  STM: ['Seatrade Maritime：DHL 繞過荷莫茲海峽運送 F1 設備（2026）', 'https://www.seatrade-maritime.com/containers/how-dhl-bypassed-hormuz-for-bahrain-malaysia-f1-freight'],
   AS20: ['Autosport：澳洲站取消，1,800 條輪胎報廢（2020）', 'https://www.autosport.com/f1/news/pirelli-scraps-1800-f1-tyres-after-australian-gp-cancellation-4983585/4983585/'],
   RTQ: ['Raceteq：Pirelli 輪胎的生命週期（2025）', 'https://www.raceteq.com/articles/2025/05/pirelli-f2-tyre-life-cycle'],
   CCM: ['Coffee Corner Motorsport：Pirelli 的比賽週末', 'https://coffeecornermotorsport.com/f1-tyre-management-explained/'],
@@ -152,7 +153,8 @@ export const FLOW = {
 };
 // 案例：t 標題、p 段落、s 各段來源
 export const CASE = {
-  all: { t: 'Williams 以 Excel 管理約兩萬項零件', p: ['2024 年賽車開發初期，Williams 仍以一份 Excel 清單管理約 20,000 項零件。清單未記載成本、製作時間與所需數量，現場人員有時須在廠內逐處尋找零件，造成生產延誤與額外支出。', '車隊其後導入新的造車管理系統，並用於 2025 年的 FW47。該車如期完成首次測試。零件資料完整，生產排程與採購才有依據。'], s: ['WEX', 'WAU'] },
+  all: [{ t: 'Williams 以 Excel 管理約兩萬項零件', p: ['2024 年賽車開發初期，Williams 仍以一份 Excel 清單管理約 20,000 項零件。清單未記載成本、製作時間與所需數量，現場人員有時須在廠內逐處尋找零件，造成生產延誤與額外支出。', '車隊其後導入新的造車管理系統，並用於 2025 年的 FW47。該車如期完成首次測試。零件資料完整，生產排程與採購才有依據。'], s: ['WEX', 'WAU'] },
+    { t: '2026 年巴林站移師馬來西亞，DHL 以 68 天重新安排物流', p: ['巴林站原定於 4 月 12 日舉行，因中東衝突未能如期進行。F1 於 7 月 24 日宣布改在馬來西亞雪邦賽道舉行，DHL 僅有 68 天準備，而一站的物流通常於一年前即開始規劃。當時，各隊的七套海運設備中有一套滯留於巴林，荷莫茲海峽的安全威脅又使海運無法直接出港。', 'DHL 取得特別許可，以卡車經沙烏地阿拉伯將設備運至阿拉伯聯合大公國的 Khor Fakkan 港，再海運至馬來西亞，全程 25 天。部分設備位於英國，無法及時運抵，因此改將已在新加坡的一套運往馬來西亞，英國的設備則直接送往一週後的新加坡站。設備可互相替代，路線才有調整的空間。'], s: ['STM', 'STM'] }],
   front: { t: '2025 年前翼檢測標準變更，車隊提前備料', p: ['FIA 自 2025 年西班牙站起實施新的前翼測試，舊款前翼可能無法通過。Racing Bulls 因此提前製作新前翼，以確保該站有足夠的備品。', '此案例顯示，規則變更也是需求預測的一部分。生效日期一經公布，舊庫存的可用期限也隨之確定。'], s: ['RB5'] },
   cell: { t: '2024 年澳洲站，Williams 因缺少備用底盤而撤下一輛賽車', p: ['Alex Albon 於第一次練習賽撞車，底盤無法於現場修復。Williams 原定在首站備妥第三具底盤，但因組織調整與產能不足而延後，現場沒有備品可更換。', '車隊將 Logan Sargeant 的賽車交由 Albon 使用，該站僅派出一輛車。延後生產一具備用底盤，最終使車隊失去一輛車的參賽機會。'], s: ['WCH'] },
   body: { t: '2026 年荷蘭站，Alpine 僅備妥一套升級零件', p: ['Alpine 原計畫於義大利站推出新車身與底板。模擬結果良好，車隊因此提前至荷蘭站使用，但當時僅完成一套零件，只能提供給 Pierre Gasly。', '提前推出可較早取得成績，但兩位車手的賽車規格不同，備品也較為不足。'], s: ['ALP'] },
