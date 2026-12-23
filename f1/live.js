@@ -26,7 +26,7 @@ function el(t, c, x) { const e = document.createElement(t); if (c) e.className =
 const add = (p, ...c) => { p.append(...c.filter(x => x != null)); return p; };
 const link = (x, u) => { const a = el('a', '', x); a.href = u; a.target = '_blank'; a.rel = 'noopener'; return a; };
 const num = (n, d = 0) => n.toLocaleString('zh-TW', { maximumFractionDigits: d });
-const day = d => `${d.getMonth() + 1} 月 ${d.getDate()} 日`;
+const day = d => { const [, m, n] = d.split('-').map(Number); return `${m} 月 ${n} 日`; }; // 以賽曆日期為準，不換算時區
 const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const stats = l => add(el('div', 'ls'), ...l.filter(Boolean).map(([b, s]) => add(el('div'), el('b', '', b), el('span', '', s))));
 const from = (...l) => add(el('p', 'lsrc'), '資料來源：', ...l.flatMap((a, i) => i ? ['、', a] : [a]));
@@ -89,7 +89,7 @@ async function logistics() {
   const out = [];
   if (i >= 0) {
     const r = l[i], w = await weather(r).catch(() => null), n = Math.ceil((when(r) - Date.now()) / DAY);
-    out.push(add(el('p'), `下一站為 ${r.season} 年${gp(r.raceName)}，於 ${day(when(r))}在 ${r.Circuit.circuitName} 舉行。`), stats([[n > 0 ? num(n) + ' 天' : '比賽日', '距離正賽'], i ? [num(legs[i - 1].km) + ' km', `與前一站${gp(l[i - 1].raceName)}的直線距離`] : null, w]));
+    out.push(add(el('p'), `下一站為 ${r.season} 年${gp(r.raceName)}，於 ${day(r.date)}在 ${r.Circuit.circuitName} 舉行。`), stats([[n > 0 ? num(n) + ' 天' : '比賽日', '距離正賽'], i ? [num(legs[i - 1].km) + ' km', `與前一站${gp(l[i - 1].raceName)}的直線距離`] : null, w]));
   } else out.push(el('p', '', `${l[0].season} 年賽季已結束，下一季賽曆尚未提供。`));
   const max = far.km, c = el('div', 'legs'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${l[0].season} 年各站與前一站的直線距離，最長為${gp(far.a.raceName)}至${gp(far.b.raceName)}，${num(far.km)} 公里`);
   for (const g of legs) { const b = el('i', g.gap <= 8 ? 'hot' : ''); b.style.height = Math.max(2, g.km / max * 100) + '%'; const w = add(el('div'), b); w.title = `${gp(g.a.raceName)}至${gp(g.b.raceName)}：${num(g.km)} km，間隔 ${g.gap} 天`; c.append(w); }
