@@ -1,4 +1,5 @@
 import * as THREE from './lib/three-r188.js';
+import { dress, studio, decals, U } from './look.js';
 import { SYS, T, SRC } from './data.js';
 import { SSRC, KIND, GROUP, K, KN, SC, IDEA, BIG, FLOW, CASE, PHOTOS } from './supply.js';
 Object.assign(SRC, SSRC);
@@ -13,30 +14,31 @@ const st = { sys: 'all', part: null, solo: false, ex: 0, exT: 0, aero: 0, aeroT:
 const canvas = $('view');
 const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = .92;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, 50, 60000);
 cam.up.set(0, 0, 1);
-scene.environment = new THREE.PMREMGenerator(R).fromScene(new THREE.RoomEnvironment(), .03).texture;
-scene.environmentRotation = new THREE.Euler(Math.PI / 2, 0, 0); scene.environmentIntensity = .75;
-const sun = new THREE.DirectionalLight(0xffffff, 2.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = 3; sun.shadow.radius = 5;
+scene.environment = studio(R);
+scene.environmentRotation = new THREE.Euler(Math.PI / 2, 0, 0); scene.environmentIntensity = 1;
+const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = 3; sun.shadow.radius = 5;
 scene.add(sun, sun.target);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(30000, 30000), new THREE.ShadowMaterial({ opacity: .2 })); ground.receiveShadow = true; scene.add(ground);
+const contact = new THREE.Mesh(new THREE.PlaneGeometry(3000, 6200), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, alphaMap: new THREE.TextureLoader().load('ground.png', () => kick()), depthWrite: false, toneMapped: false })); contact.position.set(0, 1400, 0); scene.add(contact);
 const ctl = new THREE.OrbitControls(cam, canvas); ctl.enableDamping = !calm; ctl.dampingFactor = .09; ctl.maxDistance = 26000; ctl.minDistance = 300; ctl.zoomSpeed = .7;
 
 // ---------- 材質 ----------
 const MAT = {
-  paint: { roughness: .34, metalness: .05, clearcoat: 1, clearcoatRoughness: .08 }, carbon: { roughness: .42, metalness: .25, clearcoat: .5, clearcoatRoughness: .3 },
-  metal: { roughness: .3, metalness: .9 }, cast: { roughness: .58, metalness: .6 }, rubber: { roughness: .88, metalness: 0 }, cloth: { roughness: .95, metalness: 0 },
-  chrome: { roughness: .06, metalness: 1 }, wood: { roughness: .75, metalness: 0 }, glow: { roughness: .4, metalness: 0 }, screen: { roughness: .3, metalness: 0 },
+  paint: { roughness: .3, metalness: 0, clearcoat: 1, clearcoatRoughness: .06 }, livery: { roughness: .3, metalness: 0, clearcoat: 1, clearcoatRoughness: .05 }, helmet: { roughness: .3, metalness: 0, clearcoat: 1, clearcoatRoughness: .04 }, carbon: { roughness: .5, metalness: 0, clearcoat: .45, clearcoatRoughness: .22 },
+  metal: { roughness: .32, metalness: .92 }, cast: { roughness: .58, metalness: .6 }, rubber: { roughness: .85, metalness: 0 }, tyre: { roughness: .8, metalness: 0 }, cloth: { roughness: .95, metalness: 0 },
+  chrome: { roughness: .05, metalness: 1 }, wood: { roughness: .75, metalness: 0 }, glow: { roughness: .4, metalness: 0 }, screen: { roughness: .3, metalness: 0 },
 };
 const mats = {};
 function mat(c, t, hot) {
   const k = c + t + (hot ? 1 : 0);
-  if (!mats[k]) { mats[k] = new THREE.MeshPhysicalMaterial({ color: c, ...MAT[t] }); if (t === 'glow' || t === 'screen') { mats[k].emissive.set(c); mats[k].emissiveIntensity = t === 'glow' ? .9 : .35; } if (hot) { mats[k].emissive.set('#8f78ff'); mats[k].emissiveIntensity = .45; } }
+  if (!mats[k]) { mats[k] = dress(new THREE.MeshPhysicalMaterial({ color: c, ...MAT[t] }), t); if (t === 'glow' || t === 'screen') { mats[k].emissive.set(c); mats[k].emissiveIntensity = t === 'glow' ? .9 : .35; } if (hot) { mats[k].emissive.set('#8f78ff'); mats[k].emissiveIntensity = .45; } }
   return mats[k];
 }
-const clsM = {}; const clsOf = id => { const g = K[id] ? KIND[K[id]][2] : 'none', h = st.hover === id; return clsM[g + h] ||= new THREE.MeshStandardMaterial({ color: g === 'none' ? '#8d879c' : GROUP[g][1], roughness: .5, metalness: .1, emissive: h ? '#ffffff' : '#000000', emissiveIntensity: .22 }); };
+const clsM = {}; const clsOf = id => { const g = K[id] ? KIND[K[id]][2] : 'none', h = st.hover === id; return clsM[g + h] ||= dress(new THREE.MeshStandardMaterial({ color: g === 'none' ? '#8d879c' : GROUP[g][1], roughness: .45, metalness: .05, emissive: h ? '#ffffff' : '#000000', emissiveIntensity: .22 }), 'plain'); };
 const ghostM = new THREE.MeshBasicMaterial({ color: '#8f88a3', transparent: true, opacity: .05, depthWrite: false });
 const dimM = new THREE.MeshStandardMaterial({ color: '#a9a3ba', transparent: true, opacity: .16, depthWrite: false, roughness: .8 });
 
@@ -46,7 +48,7 @@ const need = new THREE.Vector2();
 async function bytes(url) {
   const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
   const rd = r.body.getReader(), ch = []; let n = 0;
-  for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); n += value.length; $('pct').textContent = (n / 1e6).toFixed(1) + ' / 5.0 MB'; $('bar').style.width = Math.min(100, n / 49670) + '%'; }
+  for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); n += value.length; $('pct').textContent = (n / 1e6).toFixed(1) + ' / 6.6 MB'; $('bar').style.width = Math.min(100, n / 66474) + '%'; }
   const list = JSON.parse(await new Blob(ch).text()).map(t => Uint8Array.from(atob(t), c => c.charCodeAt(0)));
   const o = new Uint8Array(list.reduce((a, c) => a + c.length, 0)); let k = 0; for (const c of list) { o.set(c, k); k += c.length; } return o.buffer;
 }
@@ -55,6 +57,7 @@ function geo(buf, d) {
   for (let i = 0; i < q.length; i++) p[i] = d.lo[i % 3] + q[i] / 65535 * d.sc[i % 3];
   g.setAttribute('position', new THREE.BufferAttribute(p, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(buf, d.on, d.n * 3), 3, true));
+  g.setAttribute('ao', new THREE.BufferAttribute(new Uint8Array(buf, d.oa, d.n), 1, true));
   g.setIndex(new THREE.BufferAttribute(d.w ? new Uint32Array(buf, d.oi, d.ni) : new Uint16Array(buf, d.oi, d.ni), 1));
   g.computeBoundingSphere(); g.computeBoundingBox(); return g;
 }
@@ -103,7 +106,7 @@ function place() {
     s.off = tmp.clone(); s.move.position.set(s.root.scale.x < 0 ? -tmp.x : tmp.x, tmp.y, tmp.z);
     if (p.piv) s.move.children.forEach(c => c.setRotationFromAxisAngle(ax.set(...p.piv.a), p.piv.d * Math.PI / 180 * ease(st.aero)));
   }
-  ground.position.z = low - 4;
+  ground.position.z = low - 4; U.uAO.value = st.sys === 'all' ? 1 - ease(st.ex) : 0; contact.material.opacity = .8 * U.uAO.value; contact.visible = U.uAO.value > .01; contact.position.z = 1;
 }
 const OUTER = new Set(['body', 'floor', 'front', 'rear']), OUTER_ID = new Set(['tub', 'halo', 'f_tyre', 'r_tyre', 'f_rim', 'r_rim']);
 const isSys = p => st.sys === 'all' || p.g === st.sys;
@@ -196,10 +199,10 @@ function shot(key, list, v, w = 360, h = 270) {
   const z = new V3(...v).normalize(), x = new V3(0, 0, 1).cross(z).normalize(), y = z.clone().cross(x), t = Math.tan(Math.PI / 15) * .92, ax = t * w / h; let x1 = -1e9, x2 = -1e9, y1 = -1e9, y2 = -1e9;
   for (const q of pts) { const a = q.dot(x), b = q.dot(y), c = q.dot(z); x1 = Math.max(x1, a + ax * c); x2 = Math.max(x2, -a + ax * c); y1 = Math.max(y1, b + t * c); y2 = Math.max(y2, -b + t * c); }
   const D = Math.max((x1 + x2) / 2 / ax, (y1 + y2) / 2 / t); tc.position.copy(x.clone().multiplyScalar((x1 - x2) / 2).addScaledVector(y, (y1 - y2) / 2).addScaledVector(z, D)); tc.lookAt(tc.position.clone().sub(z)); tc.updateMatrixWorld();
-  const pr = R.getPixelRatio(), sz = R.getSize(new THREE.Vector2()), sh = sun.castShadow; ground.visible = false; sun.castShadow = false; sun.position.copy(tc.position).addScaledVector(x, 2000).addScaledVector(y, 4000); sun.target.position.copy(tc.position).addScaledVector(z, -D);
+  const pr = R.getPixelRatio(), sz = R.getSize(new THREE.Vector2()), sh = sun.castShadow; const ao = U.uAO.value; U.uAO.value = key === 'sys-all' ? 1 : 0; contact.visible = false; ground.visible = false; sun.castShadow = false; sun.position.copy(tc.position).addScaledVector(x, 2000).addScaledVector(y, 4000); sun.target.position.copy(tc.position).addScaledVector(z, -D);
   R.setPixelRatio(1); R.setSize(w, h, false); R.render(scene, tc);
   const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(canvas, 0, 0); thumbs.set(key, c.toDataURL('image/webp', .9));
-  R.setPixelRatio(pr); R.setSize(sz.x, sz.y, false); ground.visible = true; sun.castShadow = sh;
+  R.setPixelRatio(pr); R.setSize(sz.x, sz.y, false); ground.visible = true; sun.castShadow = sh; U.uAO.value = ao; contact.visible = ao > .01;
   for (const [m, vi, ma] of keep) { m.visible = vi; m.material = ma; } for (const [m, q] of mv0) m.position.copy(q);
 }
 let working = 0;
@@ -274,7 +277,7 @@ function panel() {
 }
 function ui() {
   for (const b of $('rail').children) b.setAttribute('aria-current', b.dataset.id === st.sys);
-  $('ex').value = st.exT * 1000; $('play').textContent = st.exT > .5 ? '組合' : '拆解';
+  $('play').textContent = st.exT > .5 ? '組合零件' : st.sys === 'all' ? '拆解整車' : '拆解零件';
   $('aero').hidden = !['all', 'front', 'rear'].includes(st.sys); $('aero').setAttribute('aria-pressed', !!st.aeroT); $('cls').setAttribute('aria-pressed', st.cls); $('legend').hidden = !st.cls; $('shell').hidden = st.sys !== 'all'; $('shell').setAttribute('aria-pressed', st.shell); $('ghost').hidden = st.sys === 'all'; $('ghost').setAttribute('aria-pressed', st.ghost);
 }
 function hash(h) { try { if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h); } catch {} }
@@ -317,8 +320,6 @@ canvas.addEventListener('pointermove', e => { if (e.buttons || e.pointerType ===
 canvas.addEventListener('pointerleave', () => { clearTimeout(hov); hov = 0; if (st.hover) { st.hover = null; paint(); } });
 canvas.addEventListener('pointerup', e => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return; const p = hit(e); if (!p) { if (st.part) pick(null); } else if (st.sys === 'all') setSys(p.g); else pick(p.id === st.part ? null : p.id); });
 ctl.addEventListener('change', () => { if (!raf && !inTick) kick(); }); ctl.addEventListener('start', () => { fly = null; });
-$('ex').addEventListener('input', e => { st.ex = st.exT = e.target.value / 1000; place(); ui(); kick(); });
-$('ex').addEventListener('change', () => frame(st.exT, true));
 $('play').onclick = () => { st.exT = st.exT > .5 ? 0 : 1; ui(); frame(st.exT, true); };
 $('aero').onclick = () => { st.aeroT = st.aeroT ? 0 : 1; ui(); kick(); };
 $('shell').onclick = () => { st.shell = !st.shell; ui(); paint(); };
@@ -343,7 +344,7 @@ for (const [n, u] of Object.values(SRC)) { const li = el('li'), a = el('a', '', 
 try {
   const [defs, buf] = await Promise.all([fetch('parts.json').then(r => r.json()), bytes('mesh.json')]);
   for (const d of defs) { const p = build(d, buf); parts.push(p); byId[p.id] = p; }
-  size(); $('load').remove(); route(); cam.position.copy(fly ? fly.p1 : cam.position); if (fly) { ctl.target.copy(fly.c1); fly = null; } kick();
+  await decals(); size(); $('load').remove(); route(); cam.position.copy(fly ? fly.p1 : cam.position); if (fly) { ctl.target.copy(fly.c1); fly = null; } kick();
   const ro = new ResizeObserver(() => { size(); frame(st.exT, true); }); ro.observe($('stage'));
 } catch (e) { $('load').replaceChildren(el('p', '', '模型沒有載入成功，請重新整理頁面。'), el('p', '', String(e.message || e))); }
 window.car = { get frames() { return frames; }, st, setSys, pick, draw, place, cam, ctl };
