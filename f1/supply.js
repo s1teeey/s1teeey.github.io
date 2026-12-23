@@ -169,4 +169,17 @@ export const CASE = {
 // 照片：m 標示位置 [x%, y%, 半徑%]
 export const PHOTOS = {
   f_disc: { f: 'photos/f_disc.jpg', w: 900, h: 833, m: [86.8, 29.5, 9.5], cap: 'Toyota TF103（2003 年）的前煞車碟盤。深色環狀部分為碳碟，中央的金屬座將其連接至輪軸。圓圈標示處為散熱孔。當時的孔徑較大、數量較少，現今已增加至約一千個。', by: 'Hatsukari715', lic: '公眾領域', url: 'https://commons.wikimedia.org/wiki/File:Toyota_TF103_Front_Brake_Disc_01.JPG' },
+  // c 為 Wikimedia Commons 檔名，圖檔、作者與授權由 API 取得
+  fw_main: { c: 'Redbull F1 (6610261021).jpg', w: 960, h: 640, m: [55, 62, 9], cap: 'Red Bull 展示車的前翼（2011 年）。圓圈標示處為主翼面，由兩支支架懸掛於鼻錐下方。' },
+  mirror: { c: 'DSC 0381 (7448466828).jpg', w: 960, h: 640, m: [50, 46, 17], cap: 'Marussia 賽車的後視鏡（2012 年）。鏡面以支架固定於座艙側方。' },
+  sidepod: { c: 'FIA F1 Austria 2026 Nr. 44 Hamilton (1).jpg', w: 960, h: 480, m: [59, 59, 10], cap: 'Ferrari SF-26 於 2026 年奧地利站。圓圈標示處為側箱，外殼向後逐漸收窄。' },
+  rw_main: { c: 'Ferrari SF-26 of Charles Leclerc (028A8059).jpg', w: 960, h: 640, m: [15, 44, 13], cap: 'Ferrari SF-26 於 2026 年澳洲站。圓圈標示處為後翼。' },
+  f_upper: { c: 'Ferrari F2012 front suspension close-up 2017 Museo Fernando Alonso.jpg', w: 960, h: 640, m: [58, 38, 13], cap: 'Ferrari F2012 的前懸吊（2012 年）。連桿由車身延伸至輪轂，外層為具有空力外形的碳纖維。' },
+  f_upright: { c: 'Mercedes F1 Team Garage, British GP, Silverstone 2021 (51350309945).jpg', w: 960, h: 615, m: [65, 68, 9], cap: 'Mercedes 於 2021 年英國站的車庫。拆下車輪後，可見懸吊末端的輪轂總成。' },
+  gearcase: { c: 'Sauber C14 Aufhängung.jpg', w: 960, h: 640, m: [53, 56, 12], cap: 'Sauber C14（1995 年）的車尾。後懸吊直接安裝於變速箱上，變速箱因此同時承受懸吊負荷。' },
+  f_tyre: { c: 'Pirelli Tyre Sets at Formula 1 Exhibition, London 04.jpg', w: 960, h: 640, cap: '倫敦 F1 展覽中的 Pirelli 輪胎。由左至右依序為軟胎、中性胎、硬胎、半雨胎與全雨胎，以胎側顏色區分。' },
+  f_rim: { c: 'Rays F1 Front Wheel.JPG', w: 960, h: 720, cap: 'Rays 供應 Williams 的前輪圈（2007 年）。中央僅以一顆螺帽固定。' },
+  f_nut: { c: 'Formula One Wheel Gun.jpg', w: 960, h: 514, cap: '換胎時使用的輪胎槍，前端套筒用於鎖緊與鬆開輪圈螺帽。' },
+  all: { c: 'Deconstructed Formula 1 Car - Flickr - Supermac1961.jpg', w: 960, h: 640, cap: '英國 Mercedes-Benz World 的拆解展示（2010 年），將一輛 F1 賽車的零件逐一懸吊陳列。' },
 };
+PHOTOS.r_tyre = PHOTOS.f_tyre; PHOTOS.r_nut = PHOTOS.f_nut;

@@ -1,0 +1,32 @@
+name: 更新 F1 資料
+
+on:
+  schedule:
+    - cron: '20 3 * * *' # 每日 03:20 UTC（臺灣時間 11:20）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: f1-data
+
+jobs:
+  fia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r f1/crawler/requirements.txt
+      - run: python f1/crawler/fia.py
+      - name: 有新資料時提交
+        run: |
+          git add f1/data
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'f1: 更新 FIA 資料'
+          git pull --rebase origin main
+          git push

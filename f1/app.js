@@ -2,11 +2,12 @@ import * as THREE from './lib/three-r188.js';
 import { dress, studio, decals, U } from './look.js';
 import { SYS, T, SRC } from './data.js';
 import { SSRC, KIND, GROUP, K, KN, SC, IDEA, BIG, FLOW, CASE, PHOTOS } from './supply.js';
+import { live as liveBlocks, money, commons } from './live.js';
 Object.assign(SRC, SSRC);
 
 const $ = i => document.getElementById(i), V3 = THREE.Vector3;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sysOf = Object.fromEntries(SYS.map(s => [s.id, s]));
+const sysOf = Object.fromEntries(SYS.map(s => [s.id, s])), sysName = Object.fromEntries(SYS.slice(1).map(s => [s.id, s.n]));
 const REAR = new Set(['r']);            // ax:'r' 的懸吊零件跟著車尾一起移動
 const st = { sys: 'all', part: null, solo: false, ex: 0, exT: 0, aero: 0, aeroT: 0, shell: false, ghost: true, hover: null, cls: false };
 
@@ -222,10 +223,19 @@ function el(t, c, x) { const e = document.createElement(t); if (c) e.className =
 const src = k => { const a = el('a', 'src', '來源'); a.href = SRC[k][1]; a.target = '_blank'; a.rel = 'noopener'; a.title = SRC[k][0]; a.setAttribute('aria-label', '來源：' + SRC[k][0]); return a; };
 const add = (p, ...c) => { p.append(...c.filter(Boolean)); return p; };
 const block = (h, ...c) => add(el('section', 'blk'), el('h3', '', h), ...c);
+function mark(f) { if (!f.m) return null; const m = el('i', 'mark'); m.style.cssText = `left:${f.m[0]}%;top:${f.m[1]}%;width:${f.m[2] * 2}%`; return m; }
 function photo(id) {
   const f = PHOTOS[id]; if (!f) return null;
-  const g = el('figure', 'photo'), w = el('div', 'pw'), im = el('img'); im.src = f.f; im.alt = f.cap; im.width = f.w; im.height = f.h; const m = el('i', 'mark'); m.style.cssText = `left:${f.m[0]}%;top:${f.m[1]}%;width:${f.m[2] * 2}%`;
+  if (f.c) return remote(f);
+  const g = el('figure', 'photo'), w = el('div', 'pw'), im = el('img'); im.src = f.f; im.alt = f.cap; im.width = f.w; im.height = f.h; const m = mark(f);
   const c = el('figcaption', '', f.cap + ' '), a = el('a', '', `${f.by}，${f.lic}`); a.href = f.url; a.target = '_blank'; a.rel = 'noopener'; c.append(a); return add(g, add(w, im, m), c);
+}
+/** Wikimedia Commons 的照片：圖檔、作者與授權由 API 取得，無法讀取時不顯示 */
+function remote(f) {
+  const g = el('figure', 'photo'), w = el('div', 'pw'), im = el('img'), c = el('figcaption', '', f.cap + ' '); im.alt = f.cap; im.width = f.w; im.height = f.h; add(g, add(w, im, mark(f)), c);
+  const drop = () => { g.parentNode?.classList.add('solo'); g.remove(); }; im.onerror = drop;
+  commons(Object.values(PHOTOS).flatMap(p => p.c || []), f.c).then(m => { im.width = m.w; im.height = m.h; im.src = m.src; const a = el('a', '', [m.by, m.lic].filter(Boolean).join('，')); a.href = m.page; a.target = '_blank'; a.rel = 'noopener'; c.append(a, '，Wikimedia Commons'); }).catch(e => { console.info(e); drop(); });
+  return g;
 }
 function partView(I) {
   const id = st.part, d = T[id], p = byId[id], k = K[id], list = parts.filter(q => q.g === st.sys), i = list.indexOf(p);
@@ -239,7 +249,7 @@ function partView(I) {
   I.append(hero, add(el('div', 'cols' + (PHOTOS[id] ? '' : ' solo')), photo(id), body)); if (nums.children.length) I.append(nums);
   if (k) {
     const s = add(el('section', 'scm'), el('h3', '', '供應鏈')), Q = KIND[k]; s.append(add(el('div', 'kind'), el('b', '', k), add(el('p', '', Q[0] + '：' + Q[1] + (KN[id] || '') + ' '), src('FIA'))));
-    if (SC[id]) { const t = el('dl'); for (const [h, v, r] of SC[id]) t.append(add(el('div'), el('dt', '', h), add(el('dd', '', v + ' '), src(r)))); s.append(t); }
+    if (SC[id]) { const t = el('dl'); for (const [h, v, r] of SC[id]) t.append(add(el('div'), el('dt', '', h), add(el('dd', '', v + ' '), src(r)))); for (const d of t.querySelectorAll('dd')) money(d.firstChild.data, d); s.append(t); }
     if (IDEA[id]) s.append(add(el('div', 'idea'), el('b', '', IDEA[id][0]), el('p', '', IDEA[id][1]))); I.append(s);
   }
   const A = el('div', 'act'), so = el('button', '', '僅顯示此零件'), nx = el('button', 'go', '下一個：' + T[list[(i + 1) % list.length].id].n); so.setAttribute('aria-pressed', st.solo); so.onclick = () => { st.solo = !st.solo; so.setAttribute('aria-pressed', st.solo); paint(); }; nx.onclick = () => pick(list[(i + 1) % list.length].id); I.append(add(A, so, nx));
@@ -263,6 +273,8 @@ function extras(L) {
     if (whole) d.append(el('p', 'eg', q.length + ' 種零件')); else { const l = el('div', 'eg'); for (const p of q) { const b = el('button', '', T[p.id].n); b.onclick = () => pick(p.id); l.append(b); } d.append(l); } kd.append(d);
   }
   L.append(add(s, kd));
+  if (PHOTOS[st.sys]) L.append(add(el('div', 'cols solo'), photo(st.sys)));
+  L.append(...liveBlocks(st.sys, sysName));
   const f = FLOW[st.sys]; if (f) { const o = el('ol'); for (const [a, b, r] of f[1]) o.append(add(el('li'), el('b', '', a), add(el('p', '', b + ' '), src(r)))); L.append(add(el('section', 'trip'), el('h3', '', f[0]), o)); }
   const c = CASE[st.sys]; if (c) L.append(add(el('section', 'case'), el('span', 'kick', '案例'), el('h3', '', c.t), ...c.p.map((x, i) => add(el('p', '', x + ' '), ...(i ? c.s.slice(1) : c.s.slice(0, 1)).map(src)))));
 }
