@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拆解 2026 年 F1 賽車</title>
+<meta name="description" content="互動式 3D 網站，將 2026 年規則的 F1 賽車拆解為 95 種零件，並說明各零件的功能、設計理念、FIA 分類、供應商、交期與供應鏈案例。Exploded view, F1 car teardown, anatomy explorer.">
+<meta property="og:title" content="拆解 2026 年 F1 賽車">
+<meta property="og:description" content="互動式 3D 網站，將 2026 年規則的 F1 賽車拆解為 95 種零件，並說明各零件的功能、設計理念、FIA 分類、供應商、交期與供應鏈案例。Exploded view, F1 car teardown, anatomy explorer.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Saira:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage" aria-label="3D 賽車模型">
+    <canvas id="view" tabindex="0" aria-label="可拖曳旋轉的 F1 賽車模型"></canvas>
+    <ul id="legend" hidden></ul>
+    <svg id="wires" aria-hidden="true"></svg>
+    <div id="labels"></div>
+    <div id="load" role="status"><p>模型載入中</p><div><i id="bar"></i></div><p id="pct">0 MB</p></div>
+    <div id="tools">
+      <button id="aero" aria-pressed="false">直線模式</button>
+      <button id="cls" aria-pressed="false">依供應分類上色</button>
+      <button id="shell" aria-pressed="false">透視車殼</button>
+      <button id="ghost" aria-pressed="true">車身輪廓</button>
+      <button id="home">重設視角</button>
+    </div>
+  </section>
+  <aside id="panel">
+    <div id="info"></div>
+    <div id="plist"></div>
+    <div id="foot"><button id="openList">搜尋全部零件</button><button id="openAbout">關於模型與資料來源</button></div>
+  </aside>
+  <div id="dock">
+    <button id="play" aria-label="自動拆解">拆解</button>
+    <label for="ex">組合</label><input id="ex" type="range" min="0" max="1000" value="0" aria-label="拆解程度"><span>拆解</span>
+    <nav id="rail" class="scroll" aria-label="賽車系統"></nav>
+  </div>
+</main>
+<dialog id="dlgList"><form method="dialog"><h2>全部零件</h2><button aria-label="關閉">關閉</button></form><input id="q" type="search" placeholder="輸入零件名稱，例如：碟盤、turbo" autocomplete="off"><div id="res"></div></dialog>
+<dialog id="dlgAbout"><form method="dialog"><h2>關於本模型</h2><button aria-label="關閉">關閉</button></form>
+  <p>本模型依 2026 年規則的主要尺寸自行建置，並非任何車隊的實車，與 F1、FIA 及各車隊均無合作關係。軸距、車寬、輪胎、木板與排氣口位置依據規則數值，車身曲面則為自行設計。</p>
+  <p>標示「位置示意」的零件，其實際位置或外形未公開，本模型依公開資料與一般配置推估。拆解距離僅為便於檢視，不代表實際的拆裝順序。</p>
+  <p>規則數值可能於賽季中更新。最低車重目前有兩種公開數值：F1 官網（2026 年 3 月）為 768 kg，McLaren 規格表為 772 kg（含車手、不含燃料）。</p>
+  <p>零件分類依 FIA 技術規則附錄 C4 與 C6 整理。供應商、交期與成本來自公開報導，各數值旁均附來源；未標示年份者為來源發布時的資料。</p>
+  <h3>資料來源</h3><ul id="srcs"></ul></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
