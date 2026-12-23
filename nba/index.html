@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBA 戰術與薪資規則</title>
+<meta name="description" content="NBA 戰術動態圖解與實戰影片，以及 2026–27 薪資空間、鳥權、交易配平試算。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="NBA 硬核知識圖解：動態戰術板示範牛角、戈塔特掩護、西班牙擋拆等六套戰術，並整理擋拆防守、場上規則、2026-27 薪資空間、鳥權與交易配平。可逐步播放跑位、連到實戰影片，拖動滑桿試算奢侈稅、鳥權起薪與交易可收薪資。楓木球場配色。An NBA playbook and salary cap explainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2126);--ink:light-dark(#0d2b32,#eef4f2);--soft:light-dark(#4a6268,#a9bfc2);--line:light-dark(#cfdadb,#2b484f);--wood:light-dark(#efc78d,#7d5a33);--woodink:light-dark(#2b1a08,#fff3e0);--paint:light-dark(#0b5563,#0b5563);--ball:#f05a1a;--balltx:light-dark(#b83c06,#ff935f);--fill:light-dark(#e6f0f0,#143138)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}h1{font-size:clamp(32px,4.6vw,50px);font-weight:900;line-height:1.1}
+h2{font-size:clamp(27px,3.4vw,38px);font-weight:900;line-height:1.15;margin-bottom:12px}h3{font-size:19px;font-weight:700;line-height:1.35}
+.lead{max-width:44em;color:var(--soft);margin-bottom:28px}
+b.n,.n{font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--paint);color:#fff}
+nav .scroll{display:flex;gap:4px;padding:0 max(5vw - 12px,4px);max-width:1204px;margin:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px;font-weight:500;font-size:15px}nav a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.hero{background:var(--wood);color:var(--woodink);padding-block:clamp(22px,3vw,40px)}
+.hero h1{margin-bottom:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+button{font:inherit;font-weight:700;min-height:44px;padding:6px 16px;border:2px solid currentColor;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--paint);border-color:var(--paint);color:#fff}
+.board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+#court{display:block;width:100%;height:auto;border:3px solid #fff}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:8px}
+.ctl{display:flex;gap:8px;margin:14px 0}
+#pd{margin:6px 0 0}
+#steps{list-style:none;padding:0;display:grid;gap:4px}
+#steps button{display:block;width:100%;text-align:left;font-weight:400;border-color:transparent;padding:8px 12px;line-height:1.5}
+#steps button[aria-current=true]{background:#fff;color:#0d2b32;font-weight:500}
+#more{margin-top:10px;font-size:15px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}thead th{font-size:14px;color:var(--soft);font-weight:500}tbody th{font-weight:700}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 36px}
+.rules p{font-size:15.5px;color:var(--soft)}
+.paint{background:var(--paint);color:#fff}.paint .lead{color:#cfe3e5}
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px 36px;margin-bottom:40px}.focus p{color:#cfe3e5}
+.lot{display:grid;gap:14px;margin:18px 0}
+.lot div.r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:14px;align-items:center;border-top:1px solid #ffffff40;padding-top:12px}
+.balls{display:flex;flex-wrap:wrap;gap:6px 12px}.balls span{display:flex;gap:3px}.balls i{width:14px;height:14px;border-radius:50%;background:var(--ball)}
+.lot .n{font-size:24px;line-height:1;text-align:right}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px)}
+.tower{position:relative;height:460px;margin:10px 0 18px;background:var(--fill)}
+#fillbar{position:absolute;left:0;bottom:0;width:32%;background:var(--ball)}
+.lv{position:absolute;left:0;right:0;border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:8px;padding:2px 10px 0 calc(32% + 12px);line-height:1.3;font-size:15px}
+.lv .n{font-size:19px}
+label{display:block;font-weight:700}
+label output{float:right;font:700 24px/1 "Barlow Condensed",sans-serif;color:var(--balltx)}
+input[type=range]{width:100%;height:44px;accent-color:var(--ball);margin:0}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 20px}.figs div{border-top:3px solid var(--ink);padding-top:8px}.figs .n{display:block;font-size:clamp(30px,4vw,42px);line-height:1.1;color:var(--balltx)}
+.figs small,.note{font-size:14px;color:var(--soft)}
+#tools td:last-child{font-weight:700;text-align:right;padding-right:0}#tools .no{color:var(--soft);font-weight:400;text-decoration:line-through}
+#tools td{padding-block:9px}
+.bird{background:var(--wood);color:var(--woodink)}.bird .lead,.bird .note,.bird small{color:inherit}.bird label output,.bird .figs .n{color:inherit}.bird .figs div{border-color:currentColor}.bird th,.bird td{border-color:color-mix(in srgb,currentColor 35%,transparent)}.bird thead th{color:inherit}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 20px;margin-top:12px}.vid{display:grid;align-content:start;color:inherit;text-decoration:none}.scr{aspect-ratio:16/9;width:100%;border:0;border-radius:6px;background:#0b5563;color:#fff;display:grid;place-content:center;justify-items:center;gap:10px;padding:16px;text-align:center;font-weight:700;font-size:18px;line-height:1.35}.paint .scr{background:#0d2b32}.scr svg{width:52px;height:52px}.scr:hover svg{transform:scale(1.08)}.vid p{font-size:14px;margin-top:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:32px clamp(24px,4vw,56px);margin-top:28px}
+.bar{margin:16px 0}.bar p{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.bar .n{font-size:26px}.bar i{display:block;height:18px;background:var(--paint)}.bar.hi i{background:var(--ball)}
+ul.pl{padding-left:1.2em;display:grid;gap:8px}
+footer{font-size:14px;color:var(--soft)}footer a{color:inherit}
+@media(max-width:760px){.board,.cap{grid-template-columns:minmax(0,1fr)}.lot div.r{grid-template-columns:minmax(0,1fr) auto}.lot .balls{grid-row:2;grid-column:1/-1}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0;padding:2px 0}.stack td{padding-left:5em}.stack td::before{content:attr(data-l);float:left;width:5em;margin-left:-5em;color:var(--soft)}.bird .stack td::before{color:inherit}}
+</style></head><body>
+<nav aria-label="章節"><div class="scroll"><a href="#plays">戰術</a><a href="#pnr">擋拆防守</a><a href="#rules">規則</a><a href="#season">本季重點</a><a href="#cap">薪資空間</a><a href="#bird">鳥權</a><a href="#trade">交易</a></div></nav>
+
+<header class="band hero" id="plays"><div class="in">
+<h1>NBA 戰術與薪資規則</h1>
+<div class="tabs" id="tabs" role="group" aria-label="戰術"></div>
+<div class="board">
+<div><svg id="court" viewBox="0 0 50 36" role="img" aria-label="半場戰術板"></svg>
+<div class="key"><span>圓圈數字：進攻</span><span>X：防守</span><span>波浪線：運球</span><span>虛線：傳球</span><span>T 字尾：掩護</span></div></div>
+<div><h2 id="pn" style="margin:0"></h2><p id="pd"></p>
+<div class="ctl"><button id="prev">上一步</button><button id="play">播放</button><button id="next">下一步</button></div>
+<ol id="steps"></ol><p id="more"></p></div>
+</div><h3 style="margin-top:28px">實戰影片</h3><div class="vids" id="v-play"></div></div></header>
+
+<section class="band" id="pnr"><div class="in"><h2>擋拆防守</h2>
+<p class="lead">上面的戰術多半從擋拆開始。防守方選哪一種應對，決定進攻方下一步打誰。</p>
+<table class="stack"><thead><tr><th>守法</th><th>做法</th><th>優點</th><th>弱點</th></tr></thead><tbody id="cov"></tbody></table><div class="vids" id="v-pnr" style="margin-top:24px;max-width:380px"></div>
+</div></section>
+
+<section class="band" id="rules" style="padding-top:0"><div class="in"><h2>規則</h2><div class="rules" id="rl" style="margin-top:22px"></div></div></section>
+
+<section class="band paint" id="season"><div class="in"><h2>2026–27 本季重點</h2>
+<div class="focus" style="margin-top:22px">
+<div><h3>非法掩護</h3><p>列為吹判重點，移動中掩護與雙手推擋抓得更嚴。戈塔特掩護首當其衝。</p></div>
+<div><h3>推人製造空間</h3><p>進攻球員用非持球手推開防守者，加強吹罰進攻犯規。</p></div>
+<div><h3>危險撲防</h3><p>撲防三分時侵入射手落地空間，持續從嚴。</p></div></div>
+<h3>非法掩護判例</h3><div class="vids" id="v-ill" style="max-width:380px;margin-bottom:40px"></div><h3>選秀樂透改制：3-2-1</h3>
+<p>2027 至 2029 年選秀適用。參加球隊由 14 隊增為 16 隊，前 16 順位全部抽籤，共 37 顆球。戰績最差的 3 隊反而少一顆，最低保障第 12 順位。</p>
+<div class="lot" id="lot"></div></div></section>
+
+<section class="band" id="cap"><div class="in"><h2>薪資空間</h2>
+<p class="lead">NBA 是軟上限：超過薪資上限仍可用「特例」簽人。真正綁手的是兩條土豪線（Apron），越過愈多，能用的工具愈少。</p>
+<div class="cap"><div>
+<label for="pay">球隊總薪資<output id="payo"></output></label>
+<input type="range" id="pay" min="145" max="240" step="0.5" value="214">
+<div class="tower" id="tower"><div id="fillbar"></div></div>
+<p class="note">2026–27 官方數字，單位百萬美元。刻度自 $140M 起。</p></div>
+<div><h3 id="tier" style="font-size:24px"></h3><p id="tierd" style="margin:4px 0 16px"></p>
+<div class="figs"><div><small>奢侈稅</small><span class="n" id="tx"></span></div><div><small>奢侈稅（重複課稅隊）</small><span class="n" id="txr"></span></div></div>
+<table id="tools"><tbody></tbody></table></div></div>
+<div class="two">
+<div><h3>奢侈稅算法</h3><p>超過稅線的部分每 $6.064M 為一級，逐級加重：$1.00、$1.25、$3.50、$4.75，之後每級加 $0.50。前四季有三季繳稅即為重複課稅隊，稅率 $3.00、$3.25、$5.50、$6.75 起跳。</p></div>
+<div><h3>硬上限</h3><p>用了某些工具，該季總薪資就不得超過對應土豪線。第一線：全額中產、雙年特例、先簽後換收人、交易收薪超過 100%。第二線：納稅中產、合併薪資交易、送出現金。</p></div>
+<div><h3>第二土豪線的選秀懲罰</h3><p>7 年後的首輪籤凍結，不能交易。之後四季若再有兩季超線，該籤直接移到首輪末位；四季中有三季低於線則解凍。實例：塞爾提克、灰狼、太陽 2024–25 季末超線，三隊 2032 年首輪籤都被凍結。</p></div>
+<div><h3>頂薪</h3><p>依年資分三級：0–6 年為上限的 25%（$41.24M），7–9 年 30%（$49.49M），10 年以上 35%（$57.74M）。達成年度隊、MVP 或最佳防守球員條件者可提前升一級，羅斯條款由 25% 到 30%，超級頂薪由 30% 到 35%。</p></div></div>
+<div class="vids" id="v-cap" style="margin-top:32px;max-width:800px"></div></div></section>
+
+<section class="band bird" id="bird"><div class="in"><h2>鳥權</h2>
+<p class="lead">球隊可超過薪資上限續簽自家自由球員的權利，名稱來自 Larry Bird。關鍵是累積年資：同一份年資被交易會跟著走，以自由球員身分換隊則歸零。</p>
+<div class="tabs" id="bt" role="group" aria-label="鳥權類型"></div>
+<label for="sal">上季薪資<output id="salo"></output></label><input type="range" id="sal" min="2.5" max="50" step="0.5" value="10">
+<div class="figs" style="margin-top:12px"><div><small>新約起薪上限</small><span class="n" id="bs"></span><small id="bsn"></small></div><div><small>薪資佔位（Cap Hold）</small><span class="n" id="bh"></span><small id="bhn"></small></div></div>
+<table class="stack"><thead><tr><th>類型</th><th>年資</th><th>起薪上限</th><th>合約長度</th><th>年漲幅</th></tr></thead><tbody>
+<tr><th>完整鳥權</th><td data-l="年資">3 季以上</td><td data-l="起薪">個人頂薪</td><td data-l="長度">最多 5 年</td><td data-l="漲幅">8%</td></tr>
+<tr><th>早鳥</th><td data-l="年資">2 季</td><td data-l="起薪">上季薪資 175% 或聯盟平均 105%，取高者</td><td data-l="長度">2–4 年</td><td data-l="漲幅">8%</td></tr>
+<tr><th>非鳥</th><td data-l="年資">1 季</td><td data-l="起薪">上季薪資 120% 或底薪 120%，取高者</td><td data-l="長度">最多 4 年</td><td data-l="漲幅">5%</td></tr></tbody></table>
+<div class="two">
+<div><h3>薪資佔位</h3><p>自由球員簽約前，球隊帳上仍掛著一筆佔位金額，防止球隊先用空間搶人、再用鳥權續約。想騰出空間就得「放棄」該球員，鳥權同時消失。</p></div>
+<div><h3>案例：2024 年七六人</h3><p>Tyrese Maxey 新秀約到期，佔位只有約 $13M。七六人先用空間簽下 Paul George，最後才用鳥權給 Maxey 五年 $204M。順序對調就簽不成。</p></div>
+<div><h3>案例：湖人 Austin Reaves</h3><p>2023 年只待滿兩季，湖人僅有早鳥權利，最多給到四年約 $53.8M。2026 年已有完整鳥權，佔位為 $20.91M（前一季薪資的 150%），談成四年 $185M。</p></div>
+<div><h3>阿里納斯條款</h3><p>年資 1–2 年的受限自由球員，他隊首年報價不得超過全額中產，第三年才可大幅跳升，讓原球隊有能力用早鳥等權利匹配。</p></div></div>
+</div></section>
+
+<section class="band" id="trade"><div class="in"><h2>交易薪資配平</h2>
+<p class="lead">超過薪資上限的球隊，收進薪資須與送出薪資相近。是否越過第一土豪線，彈性差很多。</p>
+<label for="out">送出薪資<output id="outo"></output></label><input type="range" id="out" min="2.5" max="60" step="0.5" value="20">
+<div class="bar hi"><p><span>交易後低於第一土豪線</span><span class="n" id="o1"></span></p><i id="i1"></i><small class="note" id="on"></small></div>
+<div class="bar"><p><span>高於第一土豪線</span><span class="n" id="o2"></span></p><i id="i2"></i><small class="note">送出薪資的 100%</small></div>
+<div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><h3>案例：2024 年 Towns 交易</h3><p>尼克高於第一土豪線，只送 Randle 與 DiVincenzo 薪資仍不夠換 Towns。底薪合約不能合併計算，尼克便用比底薪多 $1 的合約簽下三名球員，一併送出湊足薪資。</p></div><div><h3>合併薪資</h3><p>送出兩人以上換回一位高薪球員。超過第二土豪線的球隊不能這樣做，收進的球員薪資須由單一送出球員撐起，這是強隊補強卡住的主因。</p></div>
+<div><h3>交易特例</h3><p>送出薪資多於收進時，差額可保留一年，日後直接吸收球員。不能與其他球員薪資合併使用。</p></div></div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="in">本季金額與稅級：<a href="https://www.nba.com/news/nba-salary-cap-2026-27-season">NBA.com</a>、<a href="https://www.hoopsrumors.com/2026/06/salary-cap-tax-line-set-for-2026-27-nba-season.html">Hoops Rumors</a>、<a href="https://cbaguide.com/thresholds/luxurytax/">CBA Guide</a>。樂透：<a href="https://www.nba.com/news/nba-draft-lottery-explainer">NBA.com</a>。吹判重點：<a href="https://www.nba.com/news/nba-referees-teams-points-of-emphasis-2026-27">NBA.com</a>。交易配平級距依薪資上限漲幅換算。案例：<a href="https://www.yardbarker.com/nba/articles/nba_frozen_draft_pick_tracker/s1_14822_44277250">凍結籤</a>、<a href="https://www.spotrac.com/nba/player/_/id/74218/austinreaves">Reaves</a>、<a href="https://www.nbcsports.com/nba/news/as-expected-philadelphia-maxes-out-tyrese-maxey-with-five-year-204-million-contract">Maxey</a>、<a href="https://abc7ny.com/post/little-moves-knicks-made-get-karl-anthony-towns-new-york/15416413/">Towns</a>。影片版權屬原作者與 NBA，本頁未轉存。試算為簡化版，未計入獎金、年資與個別條款。資料時間 2026 年 12 月。</div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const P=[
+{n:'牛角',e:'Horns',d:'嚴格說是站位，不是單一掩護。兩名長人站罰球線兩端、兩名射手站底角，形狀像牛角。左右對稱，防守難以預判。',m:'常見變化：Horns Flare（長人替另一名長人做外切掩護）、Horns Twist（連續兩次反向擋拆）、Elbow Get（球交肘區再手遞手）。',f:[
+{o:{1:[25,31.5],2:[3.5,6],3:[46.5,6],4:[17,19.5],5:[33,19.5]},d:{1:[25,27.5],2:[8,8],3:[42,8],4:[18.5,16],5:[31.5,16]},b:1,t:'站位：4、5 號在兩側肘區，2、3 號拉開底角。'},
+{o:{5:[28.4,27.3]},d:{5:[30,18.5]},s:[5],t:'5 號上提，為 1 號做高位掩護。'},
+{o:{1:[34,22.5]},d:{1:[30.6,25],5:[31.5,17]},t:'1 號借掩護往右切入，X5 沉退守籃框。'},
+{o:{5:[29,8.5],4:[19,30]},d:{4:[24.6,11],5:[32,16]},t:'5 號下順，4 號外彈到弧頂。X4 只能選一個守。'},
+{d:{4:[20.5,22]},b:4,t:'X4 協防禁區，球回傳 4 號，空檔三分。'}]},
+{n:'戈塔特掩護',e:'Gortat Screen',d:'又稱封阻掩護（Seal）。擋拆後長人不要球，改用身體卡住協防的長人，替持球者清出上籃路線。得名自巫師中鋒 Marcin Gortat。',m:'合法與否看接觸：先站定位置、靠身體卡位通常不吹；邊移動邊頂人、用手推抱就是非法掩護。Daniel Theis 在塞爾提克時期也以此聞名。最怕換防與提早補位。',f:[
+{o:{1:[25,31],2:[3.5,6],3:[46.5,6],4:[5,23],5:[33,20]},d:{1:[25,27],2:[8,8],3:[42,8],4:[10,20],5:[31,16.5]},b:1,t:'站位：其他三人拉開，禁區淨空。'},
+{o:{5:[28.4,26.8]},d:{5:[29,17]},s:[5],t:'5 號上提，做一般高位掩護。'},
+{o:{1:[34,22],5:[29.5,20]},d:{1:[30.8,25],5:[30.5,14.5]},t:'1 號切入，X1 被甩在身後。X5 沉退等在禁區。'},
+{o:{1:[33,13],5:[28.8,12]},d:{1:[33.5,18.5],5:[25.9,11]},s:[5],t:'5 號不向球要位，轉身封住 X5。'},
+{o:{1:[27.8,6.6],5:[24.6,9.4]},d:{1:[31.5,11],5:[21.8,8.4]},t:'路線清空，1 號直接上籃。'}]},
+{n:'西班牙擋拆',e:'Spain Pick and Roll',d:'高位擋拆再加一道背掩護。射手從後方擋住沉退的長人，擋完立刻外彈。西班牙國家隊帶起，現在各隊都有。',m:'三個出手點：持球者上籃、長人空切吃餅、射手弧頂三分。防守常以三人輪轉換防應對。',f:[
+{o:{1:[25,31],2:[21,12],3:[46.5,6],4:[3.5,6],5:[33,20]},d:{1:[25,27],2:[21,8.8],3:[42,8],4:[8,8],5:[31,16.5]},b:1,t:'站位：射手 2 號藏在禁區內。'},
+{o:{5:[28.4,26.8]},d:{5:[29,18]},s:[5],t:'5 號上提擋 X1。'},
+{o:{1:[34.5,22.5],2:[27.6,14.6]},d:{1:[31,25],2:[24,11],5:[29,17.5]},s:[2],t:'1 號切入，2 號從背後擋住 X5。'},
+{o:{5:[28.5,7.5]},d:{2:[25.2,8.2],5:[31,17.4]},t:'5 號下順，X5 被擋住，X2 被迫補禁區。'},
+{o:{2:[23,30]},d:{2:[24.5,12]},b:2,t:'2 號外彈到弧頂接球，附近無人。'}]},
+{n:'芝加哥',e:'Chicago／Zoom',d:'底角下擋接手遞手。射手連過兩道掩護，接球時已是全速，防守者多半落後半步。',m:'適合能投能切的側翼。防守者從掩護上方追會被甩開，繞底下走則放空三分。',f:[
+{o:{1:[33,31],2:[4,6],3:[46.5,6],4:[11,19],5:[18.5,24]},d:{1:[31.5,27],2:[7.8,7.5],3:[42,8],4:[13.5,16],5:[20,20.4]},b:1,t:'站位：2 號在底角，4 號準備下擋。'},
+{o:{1:[43,25]},d:{1:[38.5,22]},b:5,t:'1 號傳給 5 號，拉到弱側。'},
+{o:{4:[9.2,11],2:[5.2,17]},d:{2:[11,8],4:[14,12.5]},s:[4],t:'4 號下擋 X2，2 號往上跑。'},
+{o:{2:[15.8,27.6],4:[3.5,7]},d:{2:[10.5,19],4:[9.5,9.5]},b:2,t:'2 號與 5 號手遞手，再甩一次防守。'},
+{o:{2:[25.5,17],5:[17.5,9.5]},d:{2:[18.5,22.5],5:[23,12]},t:'2 號殺入中路，X5 一人面對切入與下順。'}]},
+{n:'電梯門',e:'Elevator Doors',d:'兩名長人並肩站，射手從中間穿過後門隨即關上。勇士替 Curry、Thompson 設計最多。',m:'常用於暫停後或節末要三分。兩人關門時必須站定，否則是典型的非法掩護。',f:[
+{o:{1:[39,27],2:[25,8.6],3:[3.5,6],4:[20,20],5:[30,20]},d:{1:[36,24],2:[25,12],3:[8,8],4:[17.5,16.5],5:[32.5,16.5]},b:1,t:'站位：4、5 號在罰球線留一道門。'},
+{o:{2:[25,20.4]},d:{2:[25,14.5]},t:'2 號從籃下直線衝過中間。'},
+{o:{2:[25,30.5],4:[23.3,20.4],5:[26.7,20.4]},d:{2:[25,17]},s:[4,5],t:'關門，X2 被擋在裡面。'},
+{b:2,t:'傳球到弧頂，出手三分。'}]},
+{n:'槌子',e:'Hammer',d:'強側往底線切入吸引協防，弱側同時背掩護，射手溜到底角。馬刺招牌。',m:'傳球線貼著底線走，時間點要準：太早防守還沒收縮，太晚持球者已經出界。',f:[
+{o:{1:[42,22],2:[8,24],3:[25,31],4:[15,19],5:[33,26]},d:{1:[38.5,19.5],2:[12,21.5],3:[25,26],4:[18,14.5],5:[31.5,21]},b:1,t:'站位：1 號在右翼，2、4 號在弱側。'},
+{o:{1:[41,9]},d:{1:[37.8,12],4:[22,10],2:[14.5,15.5]},t:'1 號走底線切入，弱側防守往禁區收。'},
+{o:{1:[33.5,4],4:[11.2,14.6],2:[4,7.5]},d:{1:[36,7.5],4:[27.5,8]},s:[4],t:'4 號擋住 X2，2 號溜到底角。'},
+{d:{2:[9,11.5]},b:2,t:'底線長傳，底角空檔三分。'}]}];
+for(const p of P){let a={o:{},d:{}};p.f=p.f.map(f=>a={o:{...a.o,...f.o},d:{...a.d,...f.d},b:f.b||a.b,s:f.s||[],t:f.t})}
+
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e},C=$('court');
+C.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b1a08"/></marker><marker id="tt" viewBox="0 0 4 10" refX="2" refY="5" markerWidth="2" markerHeight="7" orient="auto"><path d="M2 0V10" stroke="#2b1a08" stroke-width="3"/></marker></defs>
+<rect width="50" height="36" fill="#f6dcb3"/>${[...Array(10)].map((_,i)=>`<rect x="${i*5}" width="2.5" height="36" fill="#f1d2a2"/>`).join('')}
+<rect x="17" width="16" height="19" fill="#0b5563" stroke="#fff" stroke-width=".3"/>
+<g fill="none" stroke="#fff" stroke-width=".35"><circle cx="25" cy="19" r="6"/><path d="M3 0V14.2A23.75 23.75 0 0 0 47 14.2V0M21 5.25A4 4 0 0 0 29 5.25"/></g>
+<path d="M22 4H28" stroke="#fff" stroke-width=".5"/><circle cx="25" cy="5.1" r=".85" fill="none" stroke="#f05a1a" stroke-width=".4"/><g id="pa"></g><g id="pl"></g>`;
+const mk=(k,i)=>{const g=el('g',{},$('pl'));el('circle',{r:1.55,fill:k=='o'?'#0d2b32':'#fff',stroke:k=='o'?'#fff':'#0d2b32','stroke-width':.28},g);const t=el('text',{'text-anchor':'middle',y:.75,'font-size':k=='o'?2.15:1.6,'font-weight':700,'font-family':'Barlow Condensed,Arial',fill:k=='o'?'#fff':'#0d2b32'},g);t.textContent=k=='o'?i:'X'+i;if(k=='d')t.setAttribute('y',.55);return g};
+const G={d:{},o:{}};for(const k of['d','o'])for(let i=1;i<6;i++)G[k][i]=mk(k,i);
+const B=el('circle',{r:.85,fill:'#f05a1a',stroke:'#2b1a08','stroke-width':.18},$('pl'));
+const EMBED=/(^|\.)github\.io$|^localhost$/.test(location.hostname),V={0:[['t0QSTc4JLJQ','七六人與熱火的 Horns Flare','Coach Daniel','8:16'],['slwXKSsaUec','湖人牛角戰術對勇士','Basketball Vision','2:05'],['1lc9a_oKHvU','D’Antoni 太陽的牛角體系','Buckets Basketball','6:28']],
+1:[['7aOsMkmo6sM','戈塔特掩護破沉退防守','Half Court Hoops','2:05'],['15ocOF2nhnc','Gortat 如何影響現代擋拆','HoopsWithNick','3:48'],['nxfUu9J4Wo4','JJ Redick 解說戈塔特掩護','DB Creates','1:48']],
+2:[['nTcEbWWUe3k','火箭的西班牙擋拆','Half Court Hoops','3:40'],['voTAC74NxD8','西班牙擋拆基礎','Hooper University','3:40']],
+3:[['EZtnw6VhZRM','七六人對熱火的芝加哥戰術','Drawing The Defense','3:02'],['FHqBeNJA03w','熱火最愛用的戰術（中文）','JF sports','5:31'],['dSJN_rk2wWE','2026 季後賽 Zoom Action','UnforgivingHoops','5:59']],
+4:[['iUS4vUh4M6I','勇士電梯門合輯','How U','1:27'],['IPkBNFWsLA0','勇士電梯門解析','Mike Prada','2:18']],
+5:[['YSR1sNRD71U','馬刺槌子戰術','Cleaning the Glass','1:12'],['k5sp6kKSz1s','馬刺槌子戰術合輯','Half Court Hoops','3:32'],['i_MLRbJ4M-I','馬刺槌子戰術為何難守','Coach Daniel','2:02']],
+pnr:[['F-ZxJMFH7zw','沉退防守解說','Her Hoop Stats','2:14']],ill:[['heTjjSsMuAY','掩護者雙手推人','NBA Rules Academy','0:22']],cap:[['qNWYLI6uhcI','第二土豪線解說','Ringer NBA','9:13'],['kA2LtCYBARE','自由市場與鳥權入門','whatslaps','7:30']]};
+const vids=(id,k)=>{const tri='<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#f05a1a"/><path d="M20 15L38 26L20 37z" fill="#fff"/></svg>';
+ $(id).innerHTML=V[k].map(v=>EMBED?`<div class="vid"><button class="scr" data-v="${v[0]}">${tri}<span>${v[1]}</span></button><p>${v[2]}，${v[3]}</p></div>`:`<a class="vid" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><span class="scr">${tri}<span>${v[1]}</span></span><p>${v[2]}，${v[3]}，YouTube</p></a>`).join('')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const f=document.createElement('iframe');f.className='scr';f.style.padding=0;f.title=b.textContent;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://www.youtube.com/embed/'+b.dataset.v+'?autoplay=1&rel=0';b.replaceWith(f)});
+for(const k of['pnr','ill','cap'])vids('v-'+k,k);
+let pi=0,si=0,raf=0,on=false,tm=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],ez=t=>t<.5?2*t*t:1-2*(1-t)**2,cl=t=>Math.max(0,Math.min(1,t));
+const wav=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),n=Math.max(8,Math.round(L*4));let s='M'+a;for(let i=1;i<=n;i++){const t=i/n,w=t>.88?0:Math.sin(t*L*2.4)*.45;s+=`L${(a[0]+dx*t-dy/L*w).toFixed(2)} ${(a[1]+dy*t+dx/L*w).toFixed(2)}`}return s};
+function draw(t){const f=P[pi].f,b=f[si],a=f[si-1]||b,e=ez(cl(t)),q={};
+ for(const k of['o','d'])for(let i=1;i<6;i++){const p=mix(a[k][i],b[k][i],e);if(k=='o')q[i]=p;G[k][i].setAttribute('transform',`translate(${p})`)}
+ const c=mix(q[a.b],q[b.b],a.b==b.b?0:ez(cl((t-.45)/.5)));B.setAttribute('cx',c[0]+1.5);B.setAttribute('cy',c[1]+1.2)}
+function arrows(){const g=$('pa'),f=P[pi].f,b=f[si],a=f[si-1];g.innerHTML='';if(!a)return;const base={fill:'none',stroke:'#2b1a08','stroke-width':.36};
+ for(let i=1;i<6;i++){const u=a.o[i],v=b.o[i];if(Math.hypot(u[0]-v[0],u[1]-v[1])<.5)continue;const dr=a.b==i&&b.b==i,L=Math.hypot(u[0]-v[0],u[1]-v[1]),z=mix(u,v,Math.max(.4,1-1.9/L));
+  el('path',{d:dr?wav(u,z):`M${u}L${z}`,...base,stroke:(u[0]>17&&u[0]<33&&u[1]<19)||(v[0]>17&&v[0]<33&&v[1]<17)?'#f05a1a':'#2b1a08','marker-end':b.s.includes(i)?'url(#tt)':'url(#ar)'},g)}
+ if(a.b!=b.b)el('path',{d:`M${b.o[a.b]}L${mix(b.o[a.b],b.o[b.b],.9)}`,...base,stroke:'#f05a1a','stroke-dasharray':'.9 .6','marker-end':'url(#ar)'},g)}
+function go(i,an=true){cancelAnimationFrame(raf);clearTimeout(tm);si=i;arrows();
+ [...$('steps').querySelectorAll('button')].forEach((x,k)=>x.setAttribute('aria-current',k==i));
+ $('prev').disabled=i==0;
+ const end=()=>{draw(1);if(on){if(si<P[pi].f.length-1)tm=setTimeout(()=>go(si+1),900);else stop()}};
+ if(calm||!an||i==0)return end();let t0;const D=1300,tick=n=>{t0??=n;const t=(n-t0)/D;draw(t);t<1?raf=requestAnimationFrame(tick):end()};raf=requestAnimationFrame(tick)}
+function stop(){on=false;clearTimeout(tm);$('play').textContent='播放'}
+function start(){on=true;$('play').textContent='暫停';go(si>=P[pi].f.length-1?0:si+(si?1:0))}
+function pick(i){stop();pi=i;const p=P[i];$('pn').textContent=p.n+' '+p.e;$('pd').textContent=p.d;$('more').textContent=p.m;vids('v-play',i);
+ $('steps').innerHTML=p.f.map((f,k)=>`<li><button data-s="${k}">${f.t}</button></li>`).join('');
+ [...$('tabs').children].forEach((x,k)=>x.setAttribute('aria-pressed',k==i));si=0;go(0);if(!calm)start()}
+$('tabs').innerHTML=P.map((p,i)=>`<button data-p="${i}">${p.n}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.p)};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.s)}};
+$('play').onclick=()=>on?stop():start();
+$('prev').onclick=()=>{stop();if(si)go(si-1,false)};$('next').onclick=()=>{stop();go((si+1)%P[pi].f.length)};
+pick(0);
+
+$('cov').innerHTML=[['沉退 Drop','長人退守禁區，後衛從掩護上方追','保護籃框、不需輪轉','中距離與弧頂三分；戈塔特掩護、西班牙擋拆的主要目標'],['換防 Switch','兩名防守者直接交換對象','不給空檔、簡單','被挑對位單打，或小個子被要位'],['延誤 Hedge／Show','長人跨出攔一步再退回','打亂持球者節奏','回防途中的下順與外彈'],['包夾 Blitz','兩人夾擊持球者','逼球星交球','身後四打三'],['導邊 ICE','擋在掩護側，逼持球者走邊線','封住中路','底線切入與槌子戰術']].map(r=>`<tr><th>${r[0]}</th><td data-l="做法">${r[1]}</td><td data-l="優點">${r[2]}</td><td data-l="弱點">${r[3]}</td></tr>`).join('');
+$('rl').innerHTML=[['掩護犯規','掩護者須站定，對移動中的對手要留停下或變向的空間。移動、伸腿、伸臂造成接觸即犯規。'],['防守三秒','防守者在禁區停留逾三秒，且一臂內沒有主動盯防對象。罰一球，進攻方保留球權。'],['24 秒與 14 秒','球碰框後由進攻方搶回，進攻時間重設為 14 秒，不是 24 秒。'],['團隊犯規加罰','單節第 5 次起罰兩球。單節最後兩分鐘另計，第 2 次即進入加罰。'],['阻止快攻犯規','Take Foul。轉換進攻中不打球、刻意拉人。罰一球加球權，第四節與延長賽最後兩分鐘除外。'],['清空路徑犯規','Clear Path。進攻方前方已無防守者時從後方犯規。罰兩球加球權。'],['惡意犯規','一級為不必要接觸，二級為不必要且過度。兩者都罰兩球加球權，二級直接驅逐。'],['教練挑戰','每場一次，成功再得一次。須有剩餘暫停才能提出，失敗扣暫停。'],['收球步','收球（Gather）當下踩地的腳不算步數，之後可再走兩步。歐洲步與後撤步因此合法。'],['假摔','吹技術犯規，對方罰一球，不計入球員個人犯規。'],['節末超遠投','前三節最後三秒內、36 呎外且由後場發起的出手，沒進只算球隊出手，不計個人命中率。2025–26 起實施。'],['65 場門檻','爭取 MVP、年度隊等獎項，須出賽至少 65 場。同時牽動超級頂薪資格。']].map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
+$('lot').innerHTML=[['戰績倒數 1–3 名',3,2],['戰績倒數 4–10 名',7,3],['附加賽第 9、10 名',4,2],['附加賽 7、8 名之戰敗者',2,1]].map(r=>`<div class="r"><span>${r[0]}<br><small>${r[1]} 隊，每隊 ${r[2]} 顆</small></span><span class="balls">${('<span>'+'<i></i>'.repeat(r[2])+'</span>').repeat(r[1])}</span><span class="n">${(r[2]/37*100).toFixed(1)}%</span></div>`).join('')+'<small>百分比為單隊抽中狀元籤機率。</small>';
+
+const M=v=>'$'+v.toFixed(v<100?2:1)+'M',CAP=164.961,TAX=200.428,A1=209.015,A2=221.686,W=6.064,y=v=>(v-140)/105*100;
+$('tower').insertAdjacentHTML('beforeend',[['薪資下限',148.465],['薪資上限',CAP],['奢侈稅線',TAX],['第一土豪線',A1],['第二土豪線',A2]].map(r=>`<div class="lv" style="top:${100-y(r[1])}%"><span>${r[0]}</span><span class="n">$${r[1].toFixed(1)}M</span></div>`).join(''));
+const tax=(p,r)=>{let x=p-TAX,s=0,i=0;while(x>0){const base=i<4?[1,1.25,3.5,4.75][i]:4.75+(i-3)*.5;s+=Math.min(x,W)*(base+(r?2:0));x-=W;i++}return s};
+const T=[['有薪資空間','可直接簽他隊自由球員，額度為上限減去現有薪資與佔位。'],['超過上限','靠特例運作，工具最齊全。'],['超過第一土豪線','中產縮水，交易不能收更多薪資。'],['超過第二土豪線','只剩續約自家球員與底薪合約。']];
+const no=0,TL=[['空間簽人','可用',no,no,no],['中產特例','空間中產 $9.37M','全額 $15.04M','納稅 $6.06M',no],['雙年特例',no,'可用',no,no],['先簽後換收人','可用','可用',no,no],['交易收薪','空間內免配平','可超過 100%','至多 100%','至多 100%'],['合併薪資交易','可用','可用','可用',no],['交易送現金','可用','可用','可用',no],['鳥權續約','可用','可用','可用','可用'],['底薪合約','可用','可用','可用','可用'],['7 年後首輪籤','正常','正常','正常','凍結']];
+function cap(){const p=+$('pay').value,k=p<CAP?0:p<=A1?1:p<=A2?2:3;$('payo').textContent=M(p);$('fillbar').style.height=y(p)+'%';$('tier').textContent=k==1&&p>TAX?'超過奢侈稅線':T[k][0];$('tierd').textContent=k==1&&p>TAX?'開始繳稅，但補強工具尚未受限。':T[k][1];$('tx').textContent=p>TAX?M(tax(p)):'$0';$('txr').textContent=p>TAX?M(tax(p,1)):'$0';
+ $('tools').tBodies[0].innerHTML=TL.map(r=>`<tr><td>${r[0]}</td><td>${r[k+1]||'<span class="no">不可用</span>'}</td></tr>`).join('')}
+$('pay').oninput=cap;cap();
+
+let bk=0;$('bt').innerHTML=['完整鳥權','早鳥','非鳥'].map((t,i)=>`<button data-b="${i}">${t}</button>`).join('');
+function bird(){const s=+$('sal').value,X=57.736;$('salo').textContent=M(s);[...$('bt').children].forEach((x,i)=>x.setAttribute('aria-pressed',i==bk));
+ const r=[['個人頂薪','依年資 $41.24M／$49.49M／$57.74M，與上季薪資無關',s*(s<14?1.9:1.5),(s<14?'190%（低於聯盟平均，以約 $14M 估算）':'150%（高於聯盟平均，以約 $14M 估算）')+'；首輪新秀約期滿為 250% 或 300%'],[s*1.75<14.7?'約 $14.7M':M(Math.min(s*1.75,X)),s*1.75<14.7?'聯盟平均薪資 105%（估算）':'上季薪資 175%',s*1.3,'130%'],[M(Math.min(s*1.2,X)),'120%',s*1.2,'120%']][bk];
+ $('bs').textContent=r[0];$('bsn').textContent=r[1];$('bh').textContent=M(Math.min(r[2],X));$('bhn').textContent=r[3]+'，以個人頂薪為限'}
+$('bt').onclick=e=>{const b=e.target.closest('button');if(b){bk=+b.dataset.b;bird()}};$('sal').oninput=bird;bird();
+
+const K=9.095709;function trade(){const o=+$('out').value,a=2*o+.25,b=o+K,c=1.25*o+.25,v=Math.max(Math.min(a,b),c);$('outo').textContent=M(o);$('o1').textContent='最多收 '+M(v);$('o2').textContent='最多收 '+M(o);$('i1').style.width=v/76*100+'%';$('i2').style.width=o/76*100+'%';
+ $('on').textContent=v==a?'送出薪資的 200% 加 $0.25M（約 $8.8M 以下適用）':v==b?'送出薪資加 $9.10M（約 $8.8M–$35.4M 適用）':'送出薪資的 125% 加 $0.25M（約 $35.4M 以上適用）'}
+$('out').oninput=trade;trade();
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
