@@ -68,7 +68,7 @@ export class Engine {
     });
     // 汽缸內氣體：依行程變色
     this.gas = []; const gg = new THREE.CylinderGeometry(39.4, 39.4, 1, 48).rotateX(Math.PI / 2).translate(0, 0, .5);
-    for (const it of this.byId.pistons.items) if (!this.gas.some(g => g.k.y === it.k.y && g.k.s === it.k.s)) { const m = new THREE.Mesh(gg, new THREE.MeshBasicMaterial({ transparent: true, opacity: .5, depthWrite: false })); m.matrixAutoUpdate = false; m.visible = false; S.add(m); this.gas.push({ m, k: it.k, f: STROKE.fire[(it.k.s > 0 ? 'R' : 'L') + (it.k.c + 1)] }); }
+    for (const it of this.byId.pistons?.items || []) if (!this.gas.some(g => g.k.y === it.k.y && g.k.s === it.k.s)) { const m = new THREE.Mesh(gg, new THREE.MeshBasicMaterial({ transparent: true, opacity: .5, depthWrite: false })); m.matrixAutoUpdate = false; m.visible = false; S.add(m); this.gas.push({ m, k: it.k, f: STROKE.fire[(it.k.s > 0 ? 'R' : 'L') + (it.k.c + 1)] }); }
     // 路徑
     this.flows = {}; for (const [id, M] of Object.entries(MODES)) this.flows[id] = (M.flow || []).map(f => {
       const g = new THREE.Group(), cv = new THREE.CatmullRomCurve3(f.p.map(q => new V3(...q)), false, 'centripetal'), L = cv.getLength(), T = new THREE.TubeGeometry(cv, Math.max(16, L / 7 | 0), f.r || 7, 10);
