@@ -302,7 +302,7 @@ function ui() {
 function hash(h) { try { if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h); } catch {} }
 function setSys(id, ex = id === 'all' ? 0 : 1, kept) {
   st.sys = id; st.part = null; st.solo = false; st.hover = null; st.exT = ex; if (id !== 'all') { st.ex = calm ? ex : 0; }
-  if (HDS.has(id)) { if (kept) hd.st.sys = id; else hd.show(id).then(woke, console.error); panel(); ui(); hash(id); } else { hd.hide(); makeTags(); panel(); ui(); paint(); place(); frame(ex); hash(id.replace('_', '-')); }
+  if (HDS.has(id)) { st.ex = ex; fly = null; if (kept) hd.st.sys = id; else hd.show(id).then(woke, console.error); panel(); ui(); hash(id); } else { hd.hide(); makeTags(); panel(); ui(); paint(); place(); frame(ex); hash(id.replace('_', '-')); }
   const c = $('rail').querySelector('[aria-current=true]'); if (c) $('rail').scrollTo({ left: c.offsetLeft - $('rail').offsetLeft - 80, behavior: calm ? 'auto' : 'smooth' }); $('panel').scrollTop = 0;
 }
 function woke() { if (later.length) { wait.push(...later.splice(0)); if (!working) working = setTimeout(work, 60); } }
