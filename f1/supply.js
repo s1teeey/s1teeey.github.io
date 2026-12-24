@@ -58,6 +58,8 @@ export const KIND = {
   OSC: ['公開設計', '設計資料須上傳至 FIA 指定伺服器，各隊均可免費使用與修改。', 'open'],
   OSCNT: ['公開設計，不得轉供', '設計資料同樣須公開，但車隊之間不得互相供應實體零件。', 'open'],
   SSC: ['指定供應', '由 FIA 選定的供應商提供，各隊的規格與條件一致。', 'spec'],
+  SSPUC: ['動力單元指定供應', '由 FIA 指定單一供應商，各動力單元製造商使用相同規格，且不得修改。', 'spec'],
+  DSPUC: ['動力單元規格限定', '依 FIA 訂定的規格製造，經核准後方可供應各動力單元製造商。', 'spec'],
   DSC: ['規格限定', '依 FIA 訂定的規格製造，經核准後方可供應，且須以相同條件供應各隊。', 'spec'],
 };
 // [名稱, 顏色, 圖例短名]
@@ -68,12 +70,14 @@ export const K = Object.fromEntries([
   ...all('OSCNT', 'fw_act rw_act'), ...all('DSC', 'halo sideimpact'),
   ...all('OSC', 'wheel column pedals driveshaft f_disc f_caliper f_rim f_nut r_disc r_caliper r_rim r_nut'),
   ...all('SSC', 'tcam ecu rainlight f_tyre r_tyre'),
-  ...all('LPUC', 'block crank pistons heads cams plenum compressor turboshaft turbine exhaust wastegate oiltank mguk mgukgear es cuk hvcable'),
+  ...all('LPUC', 'block crank pistons heads cams plenum compressor turboshaft turbine exhaust wastegate oiltank mguk mgukgear es cuk hvcable sump bearings rods valves camshafts fuelrail timing frontcover throttle oilpump waterpump loom mounts'),
+  ...all('SSPUC', 'injectors hppump torque knock'), ...all('DSPUC', 'coils'),
+  ...all('TRC', 'clutchpack charge'),
   ...all('FSC', 'intake'),
   ...all('TRC', 'tailpipe clutch gearcase gears diff rearimpact intercooler chargepipe f_upper f_lower f_push f_track f_upright f_inboard r_upper r_lower r_push r_toe r_upright r_inboard f_hub r_hub'),
 ]);
 // 同一個零件含有另一種分類時的補充
-export const KN = {
+export const KN = { coils: '火星塞屬於 LPUC。', charge: '中冷器與連接管屬於 TRC。',
   column: '轉向柱屬於 OSC，動力輔助轉向機則屬於 TRC。', mirror: '鏡片屬於 OSC，鏡殼屬於 LTC。', floor: '底板前段的支撐結構屬於 OSCNT。', fuel: '油囊屬於 LTC，集油器屬於 OSC，燃油流量計屬於 SSC。',
   f_hub: '輪軸內側屬於 TRC，與輪圈接合的外側屬於 OSC。', r_hub: '輪軸內側屬於 TRC，與輪圈接合的外側屬於 OSC。', belts: '安全帶須通過 FIA 8853-2016 認證。', winglet: '由車隊製造，但外形依 FIA 提供的 CAD 檔案。',
 };
@@ -101,7 +105,7 @@ export const SC = {
   floor: [['模具', '每款新底板均需製作新模具', 'RB5'], ['備品', '空力升級通常以 3 至 4 套為基準', 'F1C']],
   plank: [['材料', '現採玻璃纖維複合材料 Permaglass', 'PLK'], ['舊材料', '1994 年採用浸漬樹脂的山毛櫸木 Jabroc', 'PLK']],
   skid: [['材料限制', '金屬滑塊僅可使用規則列出的兩種合金', 'FIA']],
-  block: [five, pu4], crank: [pan, pu4], pistons: [pan, pu4], heads: [['引擎噴油嘴', '由 FIA 指定供應', 'FIA'], pu4],
+  block: [five, pu4], crank: [pan, pu4], pistons: [pan, pu4], heads: [pu4], rods: [pan, pu4], camshafts: [pu4], valves: [pu4], injectors: [['供應方式', '由 FIA 指定單一供應商', 'FIA']], hppump: [['供應方式', '由 FIA 指定單一供應商', 'FIA']], torque: [['供應方式', '由 FIA 指定單一供應商', 'FIA']], knock: [['供應方式', '由 FIA 指定單一供應商', 'FIA']], coils: [['供應方式', '須使用 FIA 核准清單內的規格', 'FIA']],
   compressor: [['供應案例', 'Garrett 自 2014 年起供應 Ferrari', 'GAR'], pu4], turbine: [['供應案例', 'Garrett 自 2014 年起供應 Ferrari', 'GAR'], pu4], turboshaft: [pu4], exhaust: [pu4, ['材料限制', '規則限定可使用的耐熱合金', 'FIA']],
   mguk: [five, pu3], cuk: [pu3],
   es: [pu3, ['電芯採購', '須經 FIA 核准，且不得與供應商簽訂獨家合約', 'FIA'], ['安全元件', '保險絲與接觸器同樣不得獨家採購', 'FIA']],
@@ -122,6 +126,8 @@ const dI = ['長交期與需求預測', '下單時，賽車實際的煞車需求
 const cI = ['供應集中風險', '市場上雖有兩個品牌，實際上屬於同一集團。評估供應風險時，須追溯至供應商的母公司，不能僅計算供應商數量。'];
 const rI = ['單一供應與多元供應', '統一採購可降低成本，並避免各隊重複開發。開放自選後，車隊取得重量與設計的自由，同時須自行承擔供應商管理的責任。'];
 export const IDEA = {
+  injectors: ['指定供應的取捨', '指定供應可降低各製造商的開發成本，但所有動力單元均依賴同一供應來源。若該供應商交貨延遲或出現品質問題，影響範圍涵蓋全部車隊。'],
+  mounts: ['介面標準化', '規則統一引擎與底盤的安裝位置，使同一製造商能供應多支車隊，車隊更換動力單元時所需的重新設計也隨之減少。'],
   f_tyre: tI, r_tyre: tI, f_disc: dI, r_disc: dI, f_caliper: cI, r_caliper: cI, f_rim: rI, r_rim: rI,
   fw_main: ['損耗品的備品管理', '前翼是比賽中最容易受損的大型零件，單組製作需時一週。備品數量須在事故風險、改款時程與預算之間取得平衡。'],
   tub: ['關鍵路徑', '單體殼完成後，懸吊、引擎與管線才能安裝。單體殼延誤一週，整車組裝即順延一週。'],
