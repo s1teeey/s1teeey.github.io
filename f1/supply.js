@@ -74,11 +74,16 @@ export const K = Object.fromEntries([
   ...all('SSPUC', 'injectors hppump torque knock'), ...all('DSPUC', 'coils'),
   ...all('TRC', 'clutchpack charge'),
   ...all('FSC', 'intake'),
-  ...all('TRC', 'tailpipe clutch gearcase gears diff rearimpact intercooler chargepipe f_upper f_lower f_push f_track f_upright f_inboard r_upper r_lower r_push r_toe r_upright r_inboard f_hub r_hub'),
+  ...all('LTC', 'nose_frame nose_mount pitot fw_rib fw_hanger rw_rib rw_hanger rw_sep rw_pivot rw_fairing floor_core floor_stay floor_fence f_shield r_shield erscooler swirlpot oilpipe erspipe coolduct extinguisher louvre airduct heatshield'),
+  ...all('OSCNT', 'fw_link rw_link floor_bibstay'),
+  ...all('OSC', 'f_retain f_piston f_pads f_cover r_retain r_piston r_pads r_cover mastercyl'),
+  ...all('SSC', 'clutchsensor sidelight'),
+  ...all('TRC', 'f_rocker f_torsion f_heave f_damper f_arb r_rocker r_torsion r_heave r_damper r_arb rack f_tether r_tether primary secondary dogs forks barrel shiftact gbearings bevel finaldrive diffact clutchshaft clutchact gearoil hydraulic'),
+  ...all('TRC', 'tailpipe clutch gearcase gears diff rearimpact intercooler chargepipe f_upper f_lower f_push f_track f_upright r_upper r_lower r_push r_toe r_upright f_hub r_hub'),
 ]);
 // 同一個零件含有另一種分類時的補充
 export const KN = { coils: '火星塞屬於 LPUC。', charge: '中冷器與連接管屬於 TRC。',
-  column: '轉向柱屬於 OSC，動力輔助轉向機則屬於 TRC。', mirror: '鏡片屬於 OSC，鏡殼屬於 LTC。', floor: '底板前段的支撐結構屬於 OSCNT。', fuel: '油囊屬於 LTC，集油器屬於 OSC，燃油流量計屬於 SSC。',
+  rack: '轉向柱屬於 OSC，動力輔助轉向機則屬於 TRC。', mirror: '鏡片屬於 OSC，鏡殼屬於 LTC。', floor: '底板前段的支撐結構屬於 OSCNT。', nose_mount: '固定於單體殼一側的接頭屬於 LTC，與鼻錐相同。', erscooler: '主要散熱器屬於 LTC，次要熱交換器屬於 TRC。', mastercyl: '固定於單體殼的支架不包含在內。', louvre: '屬於車身外殼的一部分。', fuel: '油囊屬於 LTC，集油器屬於 OSC，燃油流量計屬於 SSC。',
   f_hub: '輪軸內側屬於 TRC，與輪圈接合的外側屬於 OSC。', r_hub: '輪軸內側屬於 TRC，與輪圈接合的外側屬於 OSC。', belts: '安全帶須通過 FIA 8853-2016 認證。', winglet: '由車隊製造，但外形依 FIA 提供的 CAD 檔案。',
 };
 const tyre = [['供應商', 'Pirelli，供應全部 11 隊', 'PIS'], ['採購方式', '規則指定單一供應商', 'PIS'], ['生產地', '羅馬尼亞 Slatina', 'RTQ'], ['配額', '標準週末每位車手最多 13 套乾胎', 'PWG'], ['運送', '歐洲站採卡車運輸，海外站提前數週海運', 'CCM'], ['回收', '壓縮後送回英國 Didcot 附近處理', 'CCM']];
@@ -99,7 +104,9 @@ export const SC = {
   sideimpact: [['供應條件', '供應商須先提交技術與商業條件，經 FIA 核准', 'FIA'], ['價格', '各隊的商業條件一致', 'FIA']],
   seat: [['生產方式', '依車手個別製作', 'AMS'], ['製程', '發泡取模、掃描建模、碳纖維成形', 'AMS']],
   wheel: [['製作時間', '約 80 小時（Mercedes，2019）', 'MWH'], ['用量', '每位車手每季 3 至 4 個', 'MWH'], ['外購零件', '中央螢幕與電路板', 'MWH'], ['生產地', '主要於車隊的 Brackley 工廠', 'MWH']],
-  column: [['相關供應商', 'Moog 生產動力輔助轉向閥', 'MOG'], ['採購案例', 'Haas 的轉向系統與方向盤購自 Ferrari', 'CAD']],
+  rack: [['相關供應商', 'Moog 生產動力輔助轉向閥', 'MOG'], ['採購案例', 'Haas 的轉向系統與方向盤購自 Ferrari', 'CAD']],
+  column: [['採購案例', 'Haas 的轉向系統與方向盤購自 Ferrari', 'CAD']], f_pads: [disc[0], disc[1], cal[4]], r_pads: [disc[0], disc[1], cal[4]], f_piston: [cal[0]], r_piston: [cal[0]], mastercyl: [['採購方式', '車隊可向他隊採購，或使用公開設計', 'FIA']],
+  sidelight: [['供應方式', '由 FIA 指定供應商，各隊規格一致', 'FIA']], clutchsensor: [['供應方式', '由 FIA 指定供應商，各隊規格一致', 'FIA']],
   sidepod: [['固化條件', '約 100 至 250 °C，3 至 7 bar', 'RB5'], ['檢驗', '尺寸量測與非破壞檢測', 'RB5']],
   tcam: [['供應方式', '由 FIA 指定，各隊規格一致', 'FIA']],
   floor: [['模具', '每款新底板均需製作新模具', 'RB5'], ['備品', '空力升級通常以 3 至 4 套為基準', 'F1C']],
@@ -118,7 +125,7 @@ export const SC = {
   radiator: [['供應商', 'PWR，所有車隊均使用其產品（2023）', 'PWR'], ['據點', '澳洲黃金海岸、美國印第安納波利斯、英國 Rugby', 'PWR'], ['生產方式', '依車隊需求客製', 'PWR']],
   intercooler: [['供應案例', 'Mercedes 曾採用 Reaction Engines 的技術', 'MSC'], ['製程', '數千支細管以單一工序接合至歧管', 'MSC']],
   f_upper: arm, f_lower: arm, f_push: arm, r_upper: arm, r_lower: arm, r_push: arm,
-  f_inboard: [['避震器供應商', 'Öhlins 供應四支車隊，包含 Ferrari', 'OHL']], r_inboard: [['避震器供應商', 'Öhlins 供應四支車隊，包含 Ferrari', 'OHL']],
+  f_damper: [['避震器供應商', 'Öhlins 供應四支車隊，包含 Ferrari', 'OHL']], r_damper: [['避震器供應商', 'Öhlins 供應四支車隊，包含 Ferrari', 'OHL']],
   rw_main: [['摩納哥專用後翼', '約需製作 4 至 5 組', 'RB5'], ['材料製程', '碳纖維積層後以熱壓罐固化', 'RB5']],
 };
 const tI = ['延遲作業', '輪胎裝上輪圈前，仍可調配至其他分站；裝上後即僅能用於當站。因此裝胎作業越晚進行，調度彈性越大。'];
@@ -126,6 +133,10 @@ const dI = ['長交期與需求預測', '下單時，賽車實際的煞車需求
 const cI = ['供應集中風險', '市場上雖有兩個品牌，實際上屬於同一集團。評估供應風險時，須追溯至供應商的母公司，不能僅計算供應商數量。'];
 const rI = ['單一供應與多元供應', '統一採購可降低成本，並避免各隊重複開發。開放自選後，車隊取得重量與設計的自由，同時須自行承擔供應商管理的責任。'];
 export const IDEA = {
+  louvre: ['多規格零件的庫存', '同一位置須備有多種開口，用量取決於各站氣溫。應依賽曆的氣候預測安排生產順序，並避免每種規格都備足兩輛車的用量。'],
+  gears: ['一次性決策', '齒比於賽季前申報，全季僅可更改一次。採購數量可提早確定，適合以較長的交期換取較低的成本。'],
+  nose_mount: ['介面零件的變更管理', '接頭連接兩個大型組件。任何一側的設計變更都會使既有備品無法互換，因此須與鼻錐、單體殼的版本一併管理。'],
+  fw_act: ['設計公開的零件', '設計內容須提供給所有車隊，因此較難形成技術優勢，可優先考量成本、交期與可靠度。'],
   injectors: ['指定供應的取捨', '指定供應可降低各製造商的開發成本，但所有動力單元均依賴同一供應來源。若該供應商交貨延遲或出現品質問題，影響範圍涵蓋全部車隊。'],
   mounts: ['介面標準化', '規則統一引擎與底盤的安裝位置，使同一製造商能供應多支車隊，車隊更換動力單元時所需的重新設計也隨之減少。'],
   f_tyre: tI, r_tyre: tI, f_disc: dI, r_disc: dI, f_caliper: cI, r_caliper: cI, f_rim: rI, r_rim: rI,

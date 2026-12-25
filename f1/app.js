@@ -4,8 +4,9 @@ import { SYS, T, SRC } from './data.js';
 import { SSRC, KIND, GROUP, K, KN, SC, IDEA, BIG, FLOW, CASE, PHOTOS } from './supply.js';
 import { Engine } from './engine.js';
 import { HT, HP, DUP } from './engine-data.js';
+import { PACKS, T2, P2, ALIAS } from './hd-data.js';
 import { live as liveBlocks, money, commons } from './live.js';
-Object.assign(SRC, SSRC); Object.assign(T, HT); for (const [k, v] of Object.entries(HP)) Object.assign(T[k], v);
+Object.assign(SRC, SSRC); Object.assign(T, HT, T2); for (const [k, v] of [...Object.entries(HP), ...Object.entries(P2)]) Object.assign(T[k], v);
 
 const $ = i => document.getElementById(i), V3 = THREE.Vector3;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -47,10 +48,10 @@ const dimM = new THREE.MeshStandardMaterial({ color: '#a9a3ba', transparent: tru
 
 // ---------- 載入 ----------
 const parts = [], byId = {}, meshes = [];
-// 動力單元（pu、ers）改用細部模型，整車檢視仍用原本的零件
-const HDS = new Set(['pu', 'ers']); let hdDefs = []; const hdBy = {};
-const hd = new Engine($('stage'), { pick: id => pick(id), name: id => T[id].n, sys: g => setSys(g, 1, true), src: k => src(k) });
-const of = g => HDS.has(g) ? hdDefs.filter(p => p.g === g) : parts.filter(p => p.g === g), find1 = id => hdBy[id] || byId[id];
+// 各系統的檢視使用細部模型（選取時才下載），整車檢視仍用原本的零件
+const HDS = new Set(PACKS.flatMap(p => p.sys)); let hdDefs = []; const hdBy = {};
+const hd = new Engine($('stage'), { pick: id => pick(id), name: id => T[id].n, sys: g => setSys(g, 1, true), src: k => src(k), cls: v => { st.cls = v; }, tint: id => GROUP[K[id] ? KIND[K[id]][2] : '']?.[1] || '#8d879c', legend: Object.values(GROUP).map(g => [g[2], g[1]]) }, PACKS);
+const of = g => HDS.has(g) ? hdDefs.filter(p => p.g === g) : parts.filter(p => p.g === g), find1 = id => hdBy[ALIAS[id] || id] || (HDS.has(byId[id]?.g) ? null : byId[id]);
 const everything = () => SYS.slice(1).flatMap(s => of(s.id)).filter(p => !DUP.has(p.id));
 const need = new THREE.Vector2();
 async function bytes(url) {
@@ -221,7 +222,7 @@ function thumb(key, list, v) {
 }
 function work() {
   working = 0; if (fly || st.ex !== st.exT || hd.fly || hd.st.ex !== hd.st.exT) { working = setTimeout(work, 120); return; }
-  let redraw = false; const t0 = performance.now(); while (wait.length && performance.now() - t0 < 24) { const [k, l, v, im] = wait.shift(); if (!im.isConnected) continue; if (!thumbs.has(k)) { if (HDS.has(l[0]?.g) && k !== 'sys-all') { if (!hd.ready) { later.push([k, l, v, im]); continue; } thumbs.set(k, hd.shot(k, l.map(p => p.id), v)); redraw = true; } else shot(k, l, v); } im.src = thumbs.get(k); } if (redraw) hd.draw();
+  let redraw = false; const t0 = performance.now(); while (wait.length && performance.now() - t0 < 24) { const [k, l, v, im] = wait.shift(); if (!im.isConnected) continue; if (!thumbs.has(k)) { if (HDS.has(l[0]?.g) && !/^sys-[a-z_]+$/.test(k)) { if (!hd.ready || !hd.pk.cfg.sys.includes(l[0].g)) { later.push([k, l, v, im]); continue; } thumbs.set(k, hd.shot(k, l.map(p => p.id), v)); redraw = true; } else shot(k, l, v); } im.src = thumbs.get(k); } if (redraw && hd.vis) hd.draw();
   if (!hd.vis) draw(); if (wait.length) working = setTimeout(work, 30);
 }
 
@@ -288,7 +289,7 @@ function extras(L) {
 function panel() {
   const I = $('info'), L = $('plist'), S = sysOf[st.sys]; I.textContent = L.textContent = ''; wait.length = 0; $('panel').dataset.view = st.part ? 'part' : st.sys === 'all' ? 'all' : 'sys';
   if (st.part) { partView(I); return; }
-  I.append(add(el('div', 'hero'), add(el('div', 'ht'), el(st.sys === 'all' ? 'h1' : 'h2', '', st.sys === 'all' ? '拆解 2026 年 F1 賽車' : S.n), el('p', '', S.d), st.sys === 'all' ? el('span', 'tag', '研究範圍：2026 年賽季') : null), thumb('sys-' + st.sys + (HDS.has(st.sys) ? '-hd' : ''), st.sys === 'all' ? parts : of(st.sys), S.v)));
+  I.append(add(el('div', 'hero'), add(el('div', 'ht'), el(st.sys === 'all' ? 'h1' : 'h2', '', st.sys === 'all' ? '拆解 2026 年 F1 賽車' : S.n), el('p', '', S.d), st.sys === 'all' ? el('span', 'tag', '研究範圍：2026 年賽季') : null), thumb('sys-' + st.sys + (HDS.has(st.sys) ? '-hd' : ''), st.sys === 'all' ? parts : of(st.sys).filter(p => !(PACKS.find(k => k.sys.includes(st.sys) && !k.strokes)?.modes.all.hide || []).includes(p.id)), S.v)));
   const g = el('div', 'cards'); L.append(g);
   if (st.sys === 'all') for (const s of SYS.slice(1)) { const l = parts.filter(p => p.g === s.id); g.append(card('sys-' + s.id, s.n, of(s.id).length + ' 種零件', l, s.v, () => setSys(s.id))); }
   else for (const p of of(st.sys)) g.append(card(p.id, T[p.id].n, T[p.id].en, [p], S.v, () => pick(p.id), p.id));
@@ -299,7 +300,7 @@ function ui() {
   $('play').textContent = st.exT > .5 ? '組合零件' : st.sys === 'all' ? '拆解整車' : '拆解零件';
   $('aero').hidden = !['all', 'front', 'rear'].includes(st.sys); $('aero').setAttribute('aria-pressed', !!st.aeroT); $('cls').setAttribute('aria-pressed', st.cls); $('legend').hidden = !st.cls; $('shell').hidden = st.sys !== 'all'; $('shell').setAttribute('aria-pressed', st.shell); $('ghost').hidden = st.sys === 'all'; $('ghost').setAttribute('aria-pressed', st.ghost);
 }
-function hash(h) { try { if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h); } catch {} }
+function hash(h, part) { if (part && sysOf[h]) h = 'part-' + h; try { if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h); } catch {} }
 function setSys(id, ex = id === 'all' ? 0 : 1, kept) {
   st.sys = id; st.part = null; st.solo = false; st.hover = null; st.exT = ex; if (id !== 'all') { st.ex = calm ? ex : 0; }
   if (HDS.has(id)) { st.ex = ex; fly = null; if (kept) hd.st.sys = id; else hd.show(id).then(woke, console.error); panel(); ui(); hash(id); } else { hd.hide(); makeTags(); panel(); ui(); paint(); place(); frame(ex); hash(id.replace('_', '-')); }
@@ -308,9 +309,9 @@ function setSys(id, ex = id === 'all' ? 0 : 1, kept) {
 function woke() { if (later.length) { wait.push(...later.splice(0)); if (!working) working = setTimeout(work, 60); } }
 function pick(id) {
   if (id && find1(id).g !== st.sys) setSys(find1(id).g);
-  st.part = id; st.hover = null; if (!id) st.solo = false; panel(); if (hd.vis) hd.show(st.sys, id).then(woke, console.error); else { paint(); frame(st.exT, true); } $('panel').scrollTop = 0; hash((id || st.sys).replace('_', '-'));
+  st.part = id; st.hover = null; if (!id) st.solo = false; panel(); if (hd.vis) hd.show(st.sys, id).then(woke, console.error); else { paint(); frame(st.exT, true); } $('panel').scrollTop = 0; hash((id || st.sys).replace('_', '-'), !!id);
 }
-function route() { const h = location.hash.slice(1).replace('-', '_'); if (find1(h)) pick(h); else setSys(sysOf[h] ? h : 'all'); }
+function route() { const r = location.hash.slice(1).replace('-', '_'), h = r.replace('part_', ''); if (sysOf[r]) setSys(r); else if (find1(h)) pick(find1(h).id); else setSys('all'); }
 
 // ---------- 繪製：有變化才畫 ----------
 const was = new V3(); let raf = 0, last = 0, idle = 0, inTick = false, frames = 0;
@@ -362,7 +363,7 @@ for (const s of SYS) { const b = el('button', '', s.n); b.dataset.id = s.id; b.o
 for (const [n, u] of Object.values(SRC)) { const li = el('li'), a = el('a', '', n); a.href = u; a.target = '_blank'; a.rel = 'noopener'; li.append(a); $('srcs').append(li); }
 
 try {
-  const [defs, buf, hp] = await Promise.all([fetch('parts.json').then(r => r.json()), bytes('mesh.json'), fetch('engine-parts.json').then(r => r.json())]); hdDefs = hp; for (const p of hp) hdBy[p.id] = p;
+  const [defs, buf, hp] = await Promise.all([fetch('parts.json').then(r => r.json()), bytes('mesh.json'), Promise.all(['engine-parts.json', 'hd/parts.json'].map(f => fetch(f).then(r => r.json())))]); hdDefs = hp.flat(); for (const p of hdDefs) hdBy[p.id] = p;
   for (const d of defs) { const p = build(d, buf); parts.push(p); byId[p.id] = p; }
   await decals(); size(); $('load').remove(); route(); cam.position.copy(fly ? fly.p1 : cam.position); if (fly) { ctl.target.copy(fly.c1); fly = null; } kick();
   const ro = new ResizeObserver(() => { size(); if (!hd.vis) frame(st.exT, true); }); ro.observe($('stage'));

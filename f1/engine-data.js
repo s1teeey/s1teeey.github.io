@@ -24,7 +24,7 @@ export const MODES = {
     t: '電池組供電，MGU-K 驅動曲軸', d: '電池組的直流電經控制電子轉換為交流電，驅動 MGU-K，再由減速齒輪將動力傳至曲軸。超車模式開啟時，單圈可額外使用 0.5 MJ。', f: [['MGU-K 最大功率', '350 kW'], ['電池組可用電量', '4 MJ']], s: ['F1', 'MER'],
     flow: [{ c: EL, r: 9, p: wire }, { c: ME, r: 9, p: shaft }] },
   harvest: { n: '能量回收', sys: 'ers', cut: true, run: true, v: [-1.05, -1.05, .72], on: ['es', 'cuk', 'hvcable', 'mguk', 'mgukgear', 'torque', 'crank'], hide: ['fuel', 'intake', 'mounts', 'loom', 'oiltank', 'charge'], tag: ['es', 'cuk', 'hvcable', 'mguk', 'mgukgear', 'torque', 'crank'],
-    t: '後輪帶動 MGU-K 發電', d: '煞車、收油或部分節氣門時，動力由後輪經變速箱與曲軸反向傳回，MGU-K 轉為發電機，並將電能存回電池組。', f: [['單圈回收上限', '8.5 MJ'], ['回收功率上限', '350 kW']], s: ['F1', 'FIA'],
+    t: '後輪帶動 MGU-K 發電', d: '煞車、收油或部分節氣門時，動力由後輪經變速箱與曲軸反向傳回，MGU-K 轉為發電機，並將電能存回電池組。', f: [['單圈回收基本上限', '8.5 MJ'], ['依賽事可調降至', '7 MJ'], ['回收功率上限', '350 kW']], s: ['F1', 'FIA'],
     flow: [{ c: ME, r: 9, p: rev(shaft) }, { c: EL, r: 9, p: rev(wire) }] },
   cool: { n: '冷卻與潤滑', sys: 'pu', cut: false, run: true, v: [1.2, -.95, -.16], on: ['waterpump', 'oilpump', 'oiltank', 'sump', 'block'], hide: ['fuel', 'es', 'cuk', 'hvcable', 'intake', 'mounts', 'loom'], tag: ['waterpump', 'oilpump', 'oiltank', 'sump', 'block'],
     t: '水泵與機油泵由引擎驅動', d: '右側泵組將機油送至軸承，並自油底殼抽回機油箱。左側水泵使冷卻液流經缸體與汽缸頭，再送往側箱散熱器。',
